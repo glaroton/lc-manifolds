@@ -6,6 +6,7 @@ Authors: glaroton
 module
 
 public import LocallyConvexManifolds.Metric.FinslerQuotient
+public import LocallyConvexManifolds.Manifold.Product
 
 /-!
 # Lipschitz maps between Finsler manifolds
@@ -18,6 +19,8 @@ for left translations, written for an arbitrary map.
 ## Main results
 
 * `IsCkCurve.comp`: a `C^k` map takes `C^k` curves to `C^k` curves.
+* `isCkCurve_self`, `IsCkCurve.prodMk`: curves in the model space, and pairs of curves in a
+  product manifold.
 * `FinslerLengthStructure.length_comp_le`: `L'(f ∘ γ) ≤ C L(γ)`.
 * `FinslerLengthStructure.Reach.map`: chains of arcs are mapped to chains, with lengths
   multiplied by at most `C`.
@@ -77,6 +80,33 @@ theorem IsCkCurve.comp {k : ℕ} {f : M → N} (hf : ContMDiffMB E F k f) {γ : 
   refine ContDiffMBOn.congr_of_isOpen hUO (fun s hs ↦ ?_)
     (hcomp.mono inter_subset_right)
   simp [c.left_inv hs.2.1]
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E] in
+/-- A `C^k` curve in the model space, seen as a manifold over itself. -/
+theorem isCkCurve_self {k : ℕ} {c : ℝ → E} (hc : ContDiffMBOn k c univ) : IsCkCurve E k c := by
+  refine ⟨continuousOn_univ.mp hc.continuousOn, fun i ↦ ?_⟩
+  have hi : i.1 = OpenPartialHomeomorph.refl E := chartedSpaceSelf_atlas.1 i.2
+  rw [hi]
+  simpa using hc
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E]
+  [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [MBManifold E M]
+  [MBManifold F N] in
+/-- **Pairs of `C^k` curves** are `C^k` curves in the product manifold. -/
+theorem IsCkCurve.prodMk {k : ℕ} {c₁ : ℝ → M} {c₂ : ℝ → N} (h₁ : IsCkCurve E k c₁)
+    (h₂ : IsCkCurve F k c₂) : IsCkCurve (ModelProd E F) k (fun t ↦ (c₁ t, c₂ t)) := by
+  refine ⟨h₁.1.prodMk h₂.1, fun i ↦ ?_⟩
+  obtain ⟨e, he, e', he', hi⟩ := i.2
+  have hO : IsOpen (c₁ ⁻¹' e.source ∩ c₂ ⁻¹' e'.source) :=
+    (e.open_source.preimage h₁.1).inter (e'.open_source.preimage h₂.1)
+  have h := ((h₁.2 ⟨e, he⟩).mono inter_subset_left).prodMk hO
+    ((h₂.2 ⟨e', he'⟩).mono inter_subset_right)
+  have hs : (fun t ↦ (c₁ t, c₂ t)) ⁻¹' i.1.source = c₁ ⁻¹' e.source ∩ c₂ ⁻¹' e'.source := by
+    rw [← hi]; ext t; simp
+  rw [hs]
+  refine ContDiffMBOn.congr_of_isOpen hO (fun t _ ↦ ?_) h
+  rw [← hi]
+  rfl
 
 namespace FinslerLengthStructure
 

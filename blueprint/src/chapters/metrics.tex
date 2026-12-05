@@ -193,7 +193,7 @@ This is \cite[Def.~2.7]{Lar19}, where the infimum is taken over piecewise $\Ck{1
 
 \begin{lemma}[Lipschitz maps]
   \label{lem:mt-lipschitz}
-  \lean{LocallyConvex.Manifolds.IsCkCurve.comp, LocallyConvex.Manifolds.FinslerLengthStructure.length_comp_le, LocallyConvex.Manifolds.FinslerLengthStructure.length_comp_eq, LocallyConvex.Manifolds.FinslerLengthStructure.Reach.map, LocallyConvex.Manifolds.FinslerLengthStructure.dist_map_le, LocallyConvex.Manifolds.FinslerLengthStructure.dist_map_le_of_le}
+  \lean{LocallyConvex.Manifolds.IsCkCurve.comp, LocallyConvex.Manifolds.isCkCurve_self, LocallyConvex.Manifolds.IsCkCurve.prodMk, LocallyConvex.Manifolds.FinslerLengthStructure.length_comp_le, LocallyConvex.Manifolds.FinslerLengthStructure.length_comp_eq, LocallyConvex.Manifolds.FinslerLengthStructure.Reach.map, LocallyConvex.Manifolds.FinslerLengthStructure.dist_map_le, LocallyConvex.Manifolds.FinslerLengthStructure.dist_map_le_of_le}
   \leanok
   \uses{thm:mt-triangle}
   Let $f\colon M \to N$ be $\Ck{1}$, and $\mu$, $\mu'$ Finsler length structures on $M$, $N$
@@ -210,6 +210,23 @@ This is \cite[Def.~2.7]{Lar19}, where the infimum is taken over piecewise $\Ck{1
 
 This is the argument of \cite[Prop.~2.10(3)]{Lar19} for left translations of a Lie group,
 written for an arbitrary map.
+
+\begin{lemma}[Finsler seminorms and weak integrals]
+  \label{lem:mt-finsler-integral}
+  \lean{LocallyConvex.Manifolds.FinslerSeminorm.exists_clm_le_eq, LocallyConvex.Manifolds.FinslerSeminorm.le_integral}
+  \leanok
+  \uses{def:finsler-seminorm}
+  For a Finsler seminorm $\mu$ on a locally convex space and each $z$ there is a continuous
+  linear functional $\varphi \leq \mu$ with $\varphi(z) = \mu(z)$. Hence
+  $\mu(\int_a^b \gamma) \leq \int_a^b \mu(\gamma(t))\,dt$ for the weak integral of a continuous
+  curve $\gamma$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Hahn--Banach for the sublinear functional $\mu$, starting from $c z \mapsto c\,\mu(z)$ on
+  $\mathbb{R} z$; $-\mu(-v) \leq \varphi(v) \leq \mu(v)$ gives continuity.
+\end{proof}
 
 \begin{theorem}[The topology of the distance is coarser]
   \label{thm:mt-dist-continuous}

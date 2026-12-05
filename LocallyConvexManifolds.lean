@@ -88,6 +88,7 @@ public import LocallyConvexManifolds.Metric.FinslerBounded
 public import LocallyConvexManifolds.Metric.FinslerExp
 public import LocallyConvexManifolds.Metric.FinslerGeodesics
 public import LocallyConvexManifolds.Metric.FinslerHopfRinow
+public import LocallyConvexManifolds.Metric.FinslerIntegral
 public import LocallyConvexManifolds.Metric.FinslerMaps
 public import LocallyConvexManifolds.Metric.FinslerMetricSpace
 public import LocallyConvexManifolds.Metric.FinslerQuotient

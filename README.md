@@ -264,9 +264,14 @@ namespaces of their own.
   (`tangentMap_velocity`) and a discussion of Banach submersions versus homogeneous spaces of
   locally convex Lie groups.
 * [`LocallyConvexManifolds/Metric/FinslerMaps.lean`](LocallyConvexManifolds/Metric/FinslerMaps.lean):
-  a `C¹` map with `μ'(Tf v) ≤ C μ(v)` takes `C¹` curves to `C¹` curves, multiplies lengths by at
+  `C^k` curves in the model space and pairs of curves in products (`isCkCurve_self`,
+  `IsCkCurve.prodMk`); a `C¹` map with `μ'(Tf v) ≤ C μ(v)` takes `C¹` curves to `C¹` curves, multiplies lengths by at
   most `C` and is `C`-Lipschitz for the Finsler distances (`dist_map_le`) ([Lar19, Prop. 2.10(3)]
   for an arbitrary map).
+* [`LocallyConvexManifolds/Metric/FinslerIntegral.lean`](LocallyConvexManifolds/Metric/FinslerIntegral.lean):
+  a Finsler seminorm is the supremum of the continuous linear functionals below it, attained at
+  every point (Hahn–Banach, `exists_clm_le_eq`), so `μ(∫ γ) ≤ ∫ μ(γ)` for weak integrals
+  (`le_integral`), without completeness or symmetry.
 * [`LocallyConvexManifolds/Metric/FinslerTopology.lean`](LocallyConvexManifolds/Metric/FinslerTopology.lean):
   for a Finsler metric on a manifold modeled on **any locally convex space**, `d(x₀, y) → 0` and
   `d(y, x₀) → 0` as `y → x₀`; the distance is continuous on `M × M` and the identity
