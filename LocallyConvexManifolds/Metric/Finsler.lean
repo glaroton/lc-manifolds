@@ -59,10 +59,11 @@ most general to the most specific:
 
 Every Finsler metric is a Finsler length structure (`FinslerMetric.toFinslerLengthStructure`):
 the velocity of a `C¹` curve is a continuous curve in `TM` (`continuous_velocity`). The converse
-fails, and the weaker notion is not a technical convenience: the quotient metric on a
-homogeneous space `G/K` is always a Finsler length structure, but it is a Finsler metric only
-when `π_* : TG → T(G/K)` is a quotient map ([Lar19, Lemma 3.19]). In infinite dimensions,
-paths lift along `π` but neighborhoods need not.
+fails, and the weaker notion is not a technical convenience: for an L-uniform metric on `G`,
+the quotient metric on a homogeneous space `G/K` is a Finsler length structure, and it is a
+Finsler metric if `π_* : TG → T(G/K)` is a quotient map, a sufficient condition that need not
+hold ([Lar19, Lemma 3.19]). In infinite dimensions, paths lift along `π` but neighborhoods need
+not.
 
 **Rule of use.** Lengths and distances are defined for Finsler length structures
 (`FinslerLengthStructure.length`, `FinslerLengthStructure.dist`), so that they apply to quotient
@@ -82,7 +83,10 @@ Finsler *norm*: `μ_p v = 0 → v = 0`) and `FinslerSeminormField.IsReversible` 
 ## Curves
 
 Curves are `C¹` maps `ℝ → M` (`IsCkCurve E 1`), restricted to an interval `[a, b]` when their
-length is measured. As in [Lar19], the distance is taken over **piecewise `C¹` paths**, encoded
+length is measured. The distance is taken over **piecewise `C¹` paths**, as in the proofs of
+[Lar19]. (The definition of rectifiable paths in [Lar19, Def. 2.6], differentiable almost
+everywhere with integrable speed, asks for no absolute continuity: the Cantor function would
+join `0` and `1` in `ℝ` with length `0`.) The paths are encoded
 as chains of `C¹` arcs (`FinslerLengthStructure.Reach`): an arc `γ|[a, b]` followed by a chain
 from `γ b`. Concatenation of chains is then immediate (`Reach.trans`), and so is the **triangle
 inequality** (`FinslerLengthStructure.dist_triangle`); no smoothing at the junctions is needed.
