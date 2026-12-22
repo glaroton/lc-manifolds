@@ -124,7 +124,9 @@ instance : ClosedUnderRestriction (mbGroupoid E) where
   closedUnderRestriction he _ _ :=
     ⟨fun k ↦ (he.1 k).mono fun _ hx ↦ hx.1, fun k ↦ (he.2 k).mono fun _ hx ↦ hx.1⟩
 
-/-- A smooth manifold modeled on the locally convex space `E` [Nee06, Definition I.3.1]. -/
+/-- A smooth manifold modeled on the locally convex space `E` [Nee06, Definition I.3.1]. The
+Hausdorff property, part of that definition, is not included here: the results that need it
+assume `[T2Space M]`. -/
 abbrev MBManifold (M : Type*) [TopologicalSpace M] [ChartedSpace E M] : Prop :=
   HasGroupoid M (mbGroupoid E)
 
