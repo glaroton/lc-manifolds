@@ -1029,9 +1029,10 @@ with theorem and page numbers checked against the source wherever we could consu
 where the Lean proof does not follow the source, without claiming that these arguments are new;
 we have not searched the literature systematically, and references are welcome.
 
-* Homotopies are smooth maps `ℝ × M → N` rather than `[0, 1] × M → N` (there are no manifolds
-  with boundary yet), and the homotopy formula is proved in charts, by differentiating under the
-  integral sign, instead of through Cartan's formula as in Glöckner–Neeb.
+* Homotopies are smooth maps `ℝ × M → N` rather than `[0, 1] × M → N` (the manifolds with rough
+  boundary of `RoughBoundary/` are not used for this), and the homotopy formula is proved in
+  charts, by differentiating under the integral sign, instead of through Cartan's formula as in
+  Glöckner–Neeb.
 * Hopf–Rinow for length spaces (Cap. 8 of *Estructuras geométricas*): compactness of closed balls
   is proved through total boundedness instead of a diagonal argument; the enlargement step uses
   a Lebesgue number instead of the boundary sphere; shortest curves are obtained as cluster

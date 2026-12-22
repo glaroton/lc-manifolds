@@ -30,7 +30,7 @@ for left translations, written for an arbitrary map.
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 -/
 

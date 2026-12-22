@@ -43,7 +43,7 @@ bounded below metrics on normed models it holds (`FinslerLengthStructure.continu
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 * [P. W. Michor, D. Mumford, *Vanishing geodesic distance on spaces of submanifolds and
   diffeomorphisms*][MM05]

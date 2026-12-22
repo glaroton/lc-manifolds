@@ -42,7 +42,7 @@ dimensions are the quotient metrics of homogeneous spaces [Lar19, Lemma 3.19].
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 -/
 

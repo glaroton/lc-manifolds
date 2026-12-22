@@ -222,6 +222,7 @@ open LocallyConvex.Manifolds LocallyConvex.Analysis
 #print axioms IncompleteFinsler.Glued.not_continuous_ofFinsler
 #print axioms IncompleteFinsler.Glued.not_reach_exit
 -- Maximal geodesics and the exponential map (`Geodesic/Maximal.lean`)
+#print axioms Connection.curvature_swap
 #print axioms Connection.isGeodesicThrough_maxGeodesic
 #print axioms Connection.IsGeodesicThrough.maxGeodesic_eq
 #print axioms Connection.maxInterval_smul

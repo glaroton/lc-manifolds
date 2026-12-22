@@ -98,7 +98,7 @@ reversibility constant, `μ_x(-v) ≤ λ μ_x(v)`, the asymmetry of the distance
 ## References
 
 * [D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*][BBI01]
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 * [P. W. Michor, D. Mumford, *Vanishing geodesic distance on spaces of submanifolds and
   diffeomorphisms*][MM05]
