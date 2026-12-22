@@ -30,12 +30,12 @@ Teorema 6.2.3 (p. 162)].
   `Connection.exists_expPair_openPartialHomeomorph` (**[Lan99, Proposition VIII.5.1];
   [Lar26, §6.2.1]**): the map `G(v) = (π v, exp v)`, `TM → M × M`, has differential
   `(a, b) ↦ (a, a + b)` at `0_p` in charts, hence is a local diffeomorphism at `0_p`.
-* `Connection.exists_expPair_normal` (**[Lar26, Teorema 6.2.3 (1)];
-  [Lan99, Corollary VIII.5.2 (1)]**): there is an open `W ∋ p` with `W × W ⊆ G(V)`; any two
+* `Connection.exists_expPair_normal` (**[Lan99, Corollary VIII.5.2 (1)];
+  [Lar26, Teorema 6.2.3 (1)]**): there is an open `W ∋ p` with `W × W ⊆ G(V)`; any two
   points of `W` are joined by a unique geodesic `t ↦ exp(t v)` with `v ∈ V`, and `v` depends
   smoothly on the endpoints.
-* `Connection.exists_uniformlyNormal` (**[Lar26, Teorema 6.2.3 (2)];
-  [Lan99, Corollary VIII.5.2 (2)]**): uniformly normal neighbourhoods. There are an open `W ∋ p`
+* `Connection.exists_uniformlyNormal` (**[Lan99, Corollary VIII.5.2 (2)];
+  [Lar26, Teorema 6.2.3 (2)]**): uniformly normal neighbourhoods. There are an open `W ∋ p`
   and `r > 0` such that for every `q ∈ W`, `exp_q` is defined on the ball of radius `r` of `T_qM`
   (read in the chart of `TM` over the chart `φ` at `p`) and maps it diffeomorphically onto an
   open set containing `W`.
@@ -65,7 +65,7 @@ product preserving the first coordinate.
   joining two points of `W` stays in `U_R(x)`; we formalize the case `r = R` (smaller radii follow
   by restricting the diffeomorphism) and do not formalize the localization of the geodesic.
   Lang writes the Jacobian of `G` as `[[id, id], [0, id]]`; in the coordinates `(x, u)` used here
-  it is `[[id, 0], [id, id]]`, as in [Lar26].
+  it is `[[id, 0], [id, id]]`, as in [Kli95, proof of Theorem 1.6.12] and [Lar26].
 * Infinite-dimensional subtleties. `M` need not be locally compact, so the uniform radius cannot
   come from a compactness argument over a closed neighbourhood of `p`. It comes from the inverse
   function theorem applied to `G` at the single point `0_p`: the source of the local inverse is a
@@ -79,6 +79,7 @@ product preserving the first coordinate.
 ## References
 
 * [S. Lang, *Fundamentals of Differential Geometry*][Lan99]
+* [W. P. A. Klingenberg, *Riemannian Geometry*][Kli95]
 * [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
 -/
 
@@ -600,7 +601,7 @@ theorem exists_expPair_openPartialHomeomorph (p : M) :
     rfl
 
 /-- **Normal neighbourhoods: points of `W` are joined by a unique short geodesic**
-([Lar26, Teorema 6.2.3 (1), p. 162]; [Lan99, Ch. VIII §5, Corollary 5.2 (1), p. 216]).
+([Lan99, Ch. VIII §5, Corollary 5.2 (1), p. 216]; [Lar26, Teorema 6.2.3 (1), p. 162]).
 With `Φ = (π, exp)` as in `Connection.exists_expPair_openPartialHomeomorph`, there is an open
 neighbourhood `W` of `p` with `W × W ⊆ Φ(V)`, `V` the source of `Φ`. Hence for `x, y ∈ W` there is
 exactly one `v ∈ V` over `x` with `exp v = y`, i.e. exactly one geodesic `t ↦ exp(t v)`,
@@ -632,8 +633,8 @@ theorem exists_expPair_normal (p : M) :
   refine Φ.injOn hv hsrc ?_
   rw [hval _ hv, hval _ hsrc, hvx, hvy, hΦ.1, hΦ.2]
 
-/-- **Uniformly normal neighbourhoods** ([Lar26, Teorema 6.2.3 (2), p. 162];
-[Lan99, Ch. VIII §5, Corollary 5.2 (2), p. 216]). Let `φ` be the preferred chart at
+/-- **Uniformly normal neighbourhoods** ([Lan99, Ch. VIII §5, Corollary 5.2 (2), p. 216];
+[Lar26, Teorema 6.2.3 (2), p. 162]). Let `φ` be the preferred chart at
 `p` and read tangent vectors in the chart of `TM` over `φ`: the vector of `T_qM` with coordinates
 `(φ q, u)` is `T⁻¹(φ q, u)`. There are an open neighbourhood `W ⊆ dom φ` of `p` and a radius
 `r > 0`, the same for all `q ∈ W`, such that for every `q ∈ W` the exponential map at `q` is

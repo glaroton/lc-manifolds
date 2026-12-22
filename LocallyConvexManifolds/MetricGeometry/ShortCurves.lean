@@ -10,23 +10,28 @@ public import LocallyConvexManifolds.MetricGeometry.HopfRinow
 /-!
 # Short geodesics and geodesic spaces
 
-This file follows [Lar26, §8.1.2 (Definición 8.1.11, Observación 8.1.13) and Teorema 8.2.3].
+This file follows [BH99, Definition I.1.3 and Prop. I.3.7]; see also
+[Lar26, §8.1.2 (Definición 8.1.11, Observación 8.1.13) and Teorema 8.2.3].
 
 ## Main definitions
 
-* `IsShortGeodesic γ L` ([Lar26, Definición 8.1.11]): `d(γ s, γ t) = L |s − t|` on `[0, 1]`.
+* `IsShortGeodesic γ L` ([BH99, Definition I.1.3]; see also [Lar26, Definición 8.1.11]):
+  `d(γ s, γ t) = L |s − t|` on `[0, 1]`.
 * `IsGeodesicSpace`: an interior space in which any two points are joined by a short geodesic.
 
 ## Main results
 
 * `IsShortGeodesic.eVariationOn_eq`: the length of a short geodesic `γ` with constant `L` is `L`.
-* `RectPath.edist_eq_of_length_eq` ([Lar26, Observación 8.1.13]): if a curve realizes the distance
-  between its end points, so does each of its sub-arcs.
-* `IsInterior.isGeodesicSpace` ([Lar26, Teorema 8.2.3]): a complete, locally compact interior
-  metric space is geodesic.
+* `RectPath.edist_eq_of_length_eq` ([BBI01, Definition 2.5.15 and Remark 2.5.16]; see also
+  [Lar26, Observación 8.1.13]): if a curve realizes the distance between its end points, so does
+  each of its sub-arcs.
+* `IsInterior.isGeodesicSpace` ([BH99, Prop. I.3.7(2)]; see also [Lar26, Teorema 8.2.3]): a
+  complete, locally compact interior metric space is geodesic.
 
 ## References
 
+* [M. R. Bridson, A. Haefliger, *Metric Spaces of Non-Positive Curvature*][BH99]
+* [D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*][BBI01]
 * [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
 -/
 
@@ -110,7 +115,8 @@ theorem RectPath.edist_eq_of_length_eq {x y : X} (p : RectPath x y) (hp : p.leng
   rw [← ENNReal.ofReal_toReal hV2, ← ENNReal.ofReal_toReal (edist_ne_top (f s) (f t))]
   exact ENNReal.ofReal_le_ofReal (by linarith)
 
-/-- A **geodesic space** ([Lar26, Definición 8.1.11]): an interior metric space in which any
+/-- A **geodesic space** ([BH99, Definition I.1.3]; see also [Lar26, Definición 8.1.11]): an
+interior metric space in which any
 two points are joined by a short geodesic. -/
 def IsGeodesicSpace (X : Type*) [PseudoMetricSpace X] : Prop :=
   IsInterior X ∧ ∀ x y : X, ∃ γ : ℝ → X, γ 0 = x ∧ γ 1 = y ∧ IsShortGeodesic γ (dist x y)

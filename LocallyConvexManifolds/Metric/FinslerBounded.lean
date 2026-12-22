@@ -12,19 +12,23 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 /-!
 # Bounded Finsler structures: the distance and the topology of the manifold
 
-This file follows [Lar26, Cap. 9, §9.1.2]: Definición 9.1.3, Observación 9.1.4, Lema 9.1.8
-(adapted from H. Upmeier) and Corolario 9.1.9.
+This file follows [Upm85, §12, Definition 12.19 and Proposition 12.22]; see also
+[Lar26, Cap. 9, §9.1.2]: Definición 9.1.3, Observación 9.1.4, Lema 9.1.8 (adapted from [Upm85])
+and Corolario 9.1.9.
 
-In this file the model `E` is a **normed space**: the conditions of [Lar26, §9.1.2] compare `μ`
-with the norm of the model. A Finsler structure `μ` is **bounded below** at `p` (*acotada
-inferiormente*) if there are a chart `φ` around `p` and `C > 0` with `‖φ_{*x} v‖ ≤ C μ_x(v)` for
-`x` in the domain of `φ` (`FinslerSeminormField.IsBoundedBelowOn`), and **bounded above**
-(*acotada superiormente*) if `m μ_x(v) ≤ ‖φ_{*x} v‖` for some `m > 0`.
+In this file the model `E` is a **normed space**: the conditions of [Upm85, Definition 12.19]
+(see also [Lar26, §9.1.2]) compare `μ` with the norm of the model. A Finsler structure `μ` is
+**bounded below** at `p` (*acotada inferiormente*) if there are a chart `φ` around `p` and
+`C > 0` with `‖φ_{*x} v‖ ≤ C μ_x(v)` for `x` in the domain of `φ`
+(`FinslerSeminormField.IsBoundedBelowOn`), and **bounded above** (*acotada superiormente*) if
+`m μ_x(v) ≤ ‖φ_{*x} v‖` for some `m > 0`.
 
 **A word of caution on locally convex models.** If the model is not normable, no Finsler norm
 `μ_x` (a norm on `T_x M`) can be bounded above and below by a norm inducing its topology: the
-topology of `E` would be a norm topology. So the "strong" Finsler manifolds of
-[Lar26, Observación 9.1.4] are a phenomenon of normed models; this is Palais' setting.
+topology of `E` would be a norm topology. So the "strong" Finsler manifolds (cf.
+[Nee02, Definition 1.3(a)] and [Upm85, Definition 12.19], where they are called Finsler manifolds
+and normed Banach manifolds; [Lar26, Observación 9.1.4]) are a phenomenon of normed models; this
+is Palais' setting.
 
 ## Main definitions
 
@@ -34,7 +38,8 @@ topology of `E` would be a norm topology. So the "strong" Finsler manifolds of
   below (above) around every point; bounded above is a *weak Finsler manifold*
   ([Lar26, Observación 9.1.4]).
 * `FinslerSeminormField.IsBounded`: `μ` is bounded above and below, a *strong Finsler manifold*
-  ([Lar26, Observación 9.1.4]).
+  (the compatible tangent norms of [Upm85, Definition 12.19] and [Nee02, Definition 1.3(a)]; see
+  also [Lar26, Observación 9.1.4]).
 * `FinslerLengthStructure.homeomorphFinsler`: for a strong Finsler manifold, the identity as a
   homeomorphism `M ≃ₜ (M, d_b)`.
 
@@ -43,16 +48,18 @@ topology of `E` would be a norm topology. So the "strong" Finsler manifolds of
 * `FinslerLengthStructure.norm_chart_sub_le`: if `μ` is bounded below on a chart `φ` with
   constant `C`, a `C¹` curve that stays in the domain of `φ` satisfies
   `‖φ(γ t) − φ(γ s)‖ ≤ C L_b(γ|[s, t])`. This is the integrated form of the bound
-  ([Lar26, (9.2)]). It needs no completeness of the model: it is the mean value inequality with
-  a boundary function, valid in any normed space.
+  (cf. [Upm85, Corollary 12.21 and (12.22.1)], under a two-sided bound; [Lar26, (9.2)]). It needs
+  no completeness of the model: it is the mean value inequality with a boundary function, valid
+  in any normed space.
 * `FinslerLengthStructure.arc_exit`, `FinslerLengthStructure.reach_exit`: **leaving a chart
   costs length.** If `B̄(φ x₀, r) ⊆ φ(U)` and a chain of `C¹` arcs starts at `x₀`, then either
   `C L ≥ r` or the chain ends in `U`, at a point `y` with `‖φ y − φ x₀‖ ≤ C L`. This uses that `E`
   is **complete** and `M` is **Hausdorff**: a curve that leaves `U` before its image leaves the
   ball would have, by completeness, a limit point inside the ball, hence (by Hausdorff) inside
   `U`. **Completeness is necessary.** Without it the limit of `φ(γ t)` may lie in the completion
-  of `E` only, and [Lar26, Lema 9.1.8] and [Lar26, Corolario 9.1.9] fail, even for strong Finsler
-  structures on Hausdorff manifolds. Glue two copies of `E = ℝ × E₀`, with `E₀` incomplete (for
+  of `E` only, and the conclusions of [Upm85, Proposition 12.22] (see also
+  [Lar26, Lema 9.1.8, Corolario 9.1.9]) fail, even for strong Finsler structures on Hausdorff
+  manifolds. Glue two copies of `E = ℝ × E₀`, with `E₀` incomplete (for
   instance `c₀₀` with the `ℓ²` norm), along `{s < 1}` by `τ(s, v) = (s, v + c(s))`, where `c` is
   a smooth curve with `c' → 0` and no limit in `E₀` as `s → 1⁻`. The result is Hausdorff, the
   norms of the two charts give a Finsler metric bounded above and below, and the points
@@ -63,25 +70,36 @@ topology of `E` would be a norm topology. So the "strong" Finsler manifolds of
   (`IncompleteFinsler.exists_not_continuous_ofFinsler`, `IncompleteFinsler.Glued.not_reach_exit`).
   The length `d_b` itself does not depend on completeness. We found no source for this
   counterexample; we do not claim it is new.
-* `FinslerLengthStructure.exists_chart_norm_le_dist` ([Lar26, Lema 9.1.8]): near `x₀`,
-  `‖φ y − φ x₀‖ ≤ C d_b(x₀, y)`, and the points at small `d_b`-distance from `x₀` lie in `U`;
+* `FinslerLengthStructure.exists_chart_norm_le_dist` (cf. [Upm85, proof of Proposition 12.22],
+  for symmetric tangent norms bounded on both sides and connected `M`; [Lar26, Lema 9.1.8]): near
+  `x₀`, `‖φ y − φ x₀‖ ≤ C d_b(x₀, y)`, and the points at small `d_b`-distance from `x₀` lie in
+  `U`;
 * `FinslerLengthStructure.eq_of_dist_eq_zero`: if `μ` is bounded below, `d_b(x, y) = 0` forces
   `x = y`;
-* `FinslerLengthStructure.continuous_ofFinsler` ([Lar26, Lema 9.1.8]): every open set of `M` is
-  open for `d_b`;
+* `FinslerLengthStructure.continuous_ofFinsler` (cf. [Upm85, Proposition 12.22];
+  [Lar26, Lema 9.1.8]): every open set of `M` is open for `d_b`;
 * `FinslerLengthStructure.dist_le_norm_chart`,
-  `FinslerLengthStructure.continuous_toFinsler_of_isBoundedAbove` ([Lar26, (9.3)]): if `μ` is
-  bounded above, `d_b(x, y) ≤ ‖φ y − φ x‖ / m` near each point, so the topology of `d_b` is
-  coarser than that of `M` (a weak Finsler manifold);
-* `FinslerLengthStructure.homeomorphFinsler` ([Lar26, Corolario 9.1.9]): for a strong Finsler
-  manifold (bounded above and below) the identity is a homeomorphism `M ≃ₜ (M, d_b)`;
-* `FinslerMetric.isBounded_of_finiteDimensional` ([Lar26, Teorema 9.1.5]): in finite dimension
-  every Finsler metric whose seminorms are norms is strong.
+  `FinslerLengthStructure.continuous_toFinsler_of_isBoundedAbove` (cf.
+  [Upm85, proof of Proposition 12.22], under a two-sided bound, and [Lar19, Proposition 2.10(1)];
+  [Lar26, (9.3)]): if `μ` is bounded above, `d_b(x, y) ≤ ‖φ y − φ x‖ / m` near each point, so the
+  topology of `d_b` is coarser than that of `M` (a weak Finsler manifold);
+* `FinslerLengthStructure.homeomorphFinsler` ([Upm85, Proposition 12.22]; see also
+  [Lar26, Corolario 9.1.9]): for a strong Finsler manifold (bounded above and below) the identity
+  is a homeomorphism `M ≃ₜ (M, d_b)`;
+* `FinslerMetric.isBounded_of_finiteDimensional` (cf.
+  [BH99, Chapter I.3, proof of Proposition 3.18 and Remark 3.21], written for Riemannian metrics;
+  [Lar26, Teorema 9.1.5]): in finite dimension every Finsler metric whose seminorms are norms is
+  strong.
 * `FinslerSeminormField.isBoundedAbove_of_lipschitz` ([Lar26, Lema 9.1.6]): a Finsler structure
   which is locally Lipschitz in charts is bounded above (a weak Finsler manifold).
 
 ## References
 
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
+* [K.-H. Neeb, *A Cartan–Hadamard theorem for Banach–Finsler manifolds*][Nee02]
+* [M. R. Bridson, A. Haefliger, *Metric Spaces of Non-Positive Curvature*][BH99]
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
+  spaces*][Lar19]
 * [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
 -/
 
@@ -147,7 +165,8 @@ namespace FinslerLengthStructure
 
 variable (μ : FinslerLengthStructure E M)
 
-/-- **The integrated bound** ([Lar26, (9.2)]): if `μ` is bounded below on the chart `i`
+/-- **The integrated bound** (cf. [Upm85, Corollary 12.21 and (12.22.1)], under a two-sided
+bound; [Lar26, (9.2)]): if `μ` is bounded below on the chart `i`
 with constant `C`, a `C¹` curve which stays in the domain of `i` on `[s, t]` satisfies
 `‖φ(γ t) − φ(γ s)‖ ≤ C L_b(γ|[s, t])`. -/
 theorem norm_chart_sub_le {i : atlas E M} {U : Set M} {C : ℝ}
@@ -432,14 +451,15 @@ theorem continuous_ofFinsler (hb : μ.toFinslerSeminormField.IsBoundedBelow) :
   have := hεU hyU
   rwa [mem_preimage, i.1.left_inv hy] at this
 
-/-! ### Upper bounds: segments in a chart ([Lar26, (9.3)]) -/
+/-! ### Upper bounds: segments in a chart (cf. [Upm85, proof of Prop. 12.22]; [Lar26, (9.3)]) -/
 
 section Upper
 
 variable {i : atlas E M} {m : ℝ}
 
 omit [CompleteSpace E] [T2Space M] in
-/-- **The distance is bounded by the chart distance** ([Lar26, (9.3)]): if `μ` is bounded
+/-- **The distance is bounded by the chart distance** (cf. [Upm85, proof of Proposition 12.22],
+under a two-sided bound; [Lar26, (9.3)]): if `μ` is bounded
 above on the chart `i` with constant `m > 0`, and the segment from `φ x` to `φ y` lies in
 `φ(U)`, then `d_b(x, y) ≤ ‖φ y − φ x‖ / m`. The segment is reparametrized by
 `Real.smoothTransition`, so that it is a `C¹` curve defined on all of `ℝ`. -/
@@ -516,8 +536,9 @@ theorem dist_le_norm_chart {U : Set M} (hm : μ.toFinslerSeminormField.IsBounded
 
 omit [CompleteSpace E] [T2Space M] in
 /-- **For a weak Finsler manifold the topology of `d_b` is coarser than that of `M`**
-([Lar26, (9.3)]): if `μ` is bounded above, the identity `M → (M, d_b)` is
-continuous. -/
+(cf. [Upm85, proof of Proposition 12.22], under a two-sided bound, and
+[Lar19, Proposition 2.10(1)], for Lie groups; [Lar26, (9.3)]): if `μ` is bounded above, the
+identity `M → (M, d_b)` is continuous. -/
 theorem continuous_toFinsler_of_isBoundedAbove (ha : μ.toFinslerSeminormField.IsBoundedAbove) :
     Continuous μ.toFinsler := by
   rw [continuous_iff_continuousAt]

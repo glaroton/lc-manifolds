@@ -13,12 +13,13 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 /-!
 # The metric Hopf–Rinow theorem
 
-This file follows [Lar26, Cap. 8, §8.2], which follows Gromov [Gro99].
+This file follows Gromov [Gro99, Ch. 1] and [BH99, Prop. I.3.7]; see also
+[Lar26, Cap. 8, §8.2].
 
 Let `(X, d)` be an interior metric space (`IsInterior X`, see `LengthMetric.lean`): the distance
 between two points is the infimum of the lengths of the continuous curves joining them. The
-**metric Hopf–Rinow theorem** ([Lar26, Teorema 8.2.3], due in this generality to Cohn-Vossen)
-says:
+**metric Hopf–Rinow theorem** ([BBI01, Prop. 2.5.22 and Theorem 2.5.23], [BH99, Prop. I.3.7]; see
+also [Lar26, Teorema 8.2.3]; due in this generality to Cohn-Vossen) says:
 
 1. if `X` is complete and the closed balls `B̄_r(x)` are compact for all `0 < r < ρ`, then
    `B̄_ρ(x)` is compact (`IsInterior.isCompact_closedBall_of_lt`);
@@ -27,7 +28,8 @@ says:
    two points are joined by a shortest curve, of length equal to their distance
    (`IsInterior.exists_rectPath_length_eq`).
 
-Conversely, a space whose closed balls are all compact is complete ([Lar26, Observación 8.2.4],
+Conversely, a space whose closed balls are all compact is complete (cf. [BBI01, Theorem 2.5.28],
+there for locally compact length spaces; [Lar26, Observación 8.2.4],
 `completeSpace_of_isCompact_closedBall`).
 
 ## Main results
@@ -36,24 +38,30 @@ Conversely, a space whose closed balls are all compact is complete ([Lar26, Obse
   intermediate points, generalizing the approximate midpoints of
   `IsInterior.exists_approx_midpoint`;
 * `RectPath.exists_lipschitz_reparam`: a curve of finite length `ℓ` can be reparametrized on
-  `[0, 1]` as an `ℓ`-Lipschitz curve ([Lar26, Observación 8.1.5, Corolario 8.1.6]);
+  `[0, 1]` as an `ℓ`-Lipschitz curve ([BH99, Prop. I.1.20(6) and Remark I.1.22]; see also
+  [Lar26, Observación 8.1.5, Corolario 8.1.6]);
 * `IsInterior.isCompact_closedBall_of_lt`, `IsInterior.isCompact_closedBall`,
-  `IsInterior.properSpace`: [Lar26, Teorema 8.2.3], item 1 and the first half of item 2;
+  `IsInterior.properSpace`: [BBI01, Prop. 2.5.22]; see also [Lar26, Teorema 8.2.3], item 1 and
+  the first half of item 2;
 * `IsInterior.exists_rectPath_length_eq_of_isCompact`, `IsInterior.exists_rectPath_length_eq`:
-  existence of shortest curves, the second half of [Lar26, Teorema 8.2.3], item 2;
-* `completeSpace_of_isCompact_closedBall`: [Lar26, Observación 8.2.4].
+  existence of shortest curves, [BBI01, Theorem 2.5.23]; see also the second half of
+  [Lar26, Teorema 8.2.3], item 2;
+* `completeSpace_of_isCompact_closedBall`: cf. [BBI01, Theorem 2.5.28], there for locally compact
+  length spaces; [Lar26, Observación 8.2.4].
 
 ## Implementation notes
 
 * Local compactness enters only through `WeaklyLocallyCompactSpace X` (every point has a compact
   neighborhood), which `LocallyCompactSpace X` implies.
-* Item 1 is proved through total boundedness rather than with the diagonal argument of the book:
+* Item 1 is proved through total boundedness rather than with the diagonal argument of
+  [Gro99, 1.11] and [Lar26]:
   every point of `B̄_ρ(x)` is `3δ`-close to the compact ball `B̄_{ρ-δ}(x)`, by the approximate
   intermediate points.
 * The enlargement step of item 2 uses a Lebesgue number of a finite cover of the compact ball
   `B̄_ρ(x)` by balls with compact closure, instead of the boundary sphere `∂B_ρ(x)`.
-* For the existence of shortest curves the book uses the Arzelà–Ascoli theorem and the lower
-  semicontinuity of the length. We avoid both: the reparametrized almost minimizing curves
+* For the existence of shortest curves [BH99, Prop. I.3.7] and [Lar26] use the Arzelà–Ascoli
+  theorem and the lower semicontinuity of the length. We avoid both: the reparametrized almost
+  minimizing curves
   `ηₙ : [0, 1] → B̄_{d+1}(x)` are `(d + 1/(n+1))`-Lipschitz, so a cluster point `γ` of `(ηₙ)` in
   the product (pointwise) topology, which exists by Tychonoff's theorem, is `d`-Lipschitz, hence
   continuous and of length `≤ d`. This part needs `MetricSpace X` (to identify `γ(0)` with `x`
@@ -61,8 +69,10 @@ Conversely, a space whose closed balls are all compact is complete ([Lar26, Obse
 
 ## References
 
-* [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
+* [D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*][BBI01]
+* [M. R. Bridson, A. Haefliger, *Metric Spaces of Non-Positive Curvature*][BH99]
 * [M. Gromov, *Metric Structures for Riemannian and Non-Riemannian Spaces*][Gro99]
+* [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
 -/
 
 @[expose] public section
@@ -129,7 +139,8 @@ theorem IsInterior.exists_dist_le_add (h : IsInterior X) (x y : X) {a b ε : ℝ
     change F t + variationOnFromTo p.toFun s t p.b = _ at hadd
     linarith
 
-/-- **Approximate intermediate points** (generalizing [Lar26, Problema 8.III], that is
+/-- **Approximate intermediate points** (generalizing the approximate midpoints of
+[Gro99, Theorem 1.8], see also [Lar26, Problema 8.III], that is
 `IsInterior.exists_approx_midpoint`, which is the case `μ = 1/2`): in an interior space, for
 `μ ∈ [0, 1]` and `ε > 0` there is `z` with `d(x, z) ≤ μ d(x, y) + ε` and
 `d(z, y) ≤ (1 - μ) d(x, y) + ε`. -/
@@ -151,7 +162,8 @@ theorem IsInterior.exists_mem_closedBall_near (h : IsInterior X) {x z : X} {r η
     (by rw [dist_comm]; ring) (by linarith)
   exact ⟨w, by rw [mem_closedBall, dist_comm]; linarith, by linarith⟩
 
-/-- **Hopf–Rinow, item 1** ([Lar26, Teorema 8.2.3, 1]): in a complete interior space, if
+/-- **Hopf–Rinow, item 1** (cf. [Gro99, 1.11] and the proof of [BBI01, Prop. 2.5.22], where it
+is a step of the proof; [Lar26, Teorema 8.2.3, 1]): in a complete interior space, if
 the closed balls `B̄_r(x)` are compact for all `0 < r < ρ`, then so is `B̄_ρ(x)`. It is totally
 bounded: every point of `B̄_ρ(x)` is `3δ`-close to the compact ball `B̄_{ρ-δ}(x)`. -/
 theorem IsInterior.isCompact_closedBall_of_lt [CompleteSpace X] (h : IsInterior X) (x : X)
@@ -203,7 +215,8 @@ theorem IsInterior.exists_isCompact_closedBall_gt [WeaklyLocallyCompactSpace X]
   rw [mem_ball, dist_comm]
   linarith
 
-/-- **Hopf–Rinow, item 2, compactness of balls** ([Lar26, Teorema 8.2.3, 2]): in a
+/-- **Hopf–Rinow, item 2, compactness of balls** ([BBI01, Prop. 2.5.22],
+[BH99, Prop. I.3.7(1)]; see also [Lar26, Teorema 8.2.3, 2]): in a
 complete, (weakly) locally compact interior space, every closed ball is compact. The supremum `ρ`
 of the radii of the compact balls centered at `x` is positive by local compactness, `B̄_ρ(x)` is
 compact by item 1, and can be enlarged, so `ρ = ∞`. -/
@@ -226,7 +239,8 @@ theorem IsInterior.isCompact_closedBall [CompleteSpace X] [WeaklyLocallyCompactS
   obtain ⟨ρ', hρ', hρ'c⟩ := h.exists_isCompact_closedBall_gt x (by linarith) hρS
   exact absurd (le_csSup hbdd hρ'c) (not_le.mpr hρ')
 
-/-- **Normal reparametrization** ([Lar26, Observación 8.1.5 and Corolario 8.1.6]): a curve
+/-- **Normal reparametrization** ([BH99, Prop. I.1.20(6) and Remark I.1.22]; see also
+[Lar26, Observación 8.1.5 and Corolario 8.1.6]): a curve
 of finite length `ℓ` from `x` to `y` can be reparametrized on `[0, 1]` (through its arc length,
 by the intermediate value theorem) as a curve `η` with `η 0 = x`, `η 1 = y` and
 `d(η u, η v) ≤ ℓ |u - v|`. Only the values on `[0, 1]` matter. -/
@@ -279,8 +293,8 @@ theorem RectPath.exists_lipschitz_reparam {x y : X} (p : RectPath x y) (hp : p.l
   refine (hdist (hσ u hu).1 (hσ v hv).1).trans_eq ?_
   rw [(hσ u hu).2, (hσ v hv).2, ← sub_mul, abs_mul, abs_of_nonneg hL0, mul_comm]
 
-/-- A complete, (weakly) locally compact interior space is proper ([Lar26,
-Teorema 8.2.3, 2]). -/
+/-- A complete, (weakly) locally compact interior space is proper ([BH99, Corollary I.3.8];
+see also [Lar26, Teorema 8.2.3, 2]). -/
 theorem IsInterior.properSpace [CompleteSpace X] [WeaklyLocallyCompactSpace X]
     (h : IsInterior X) : ProperSpace X :=
   ⟨h.isCompact_closedBall⟩
@@ -381,7 +395,8 @@ theorem IsInterior.exists_rectPath_length_eq_of_isCompact {X : Type*} [MetricSpa
   rw [sub_zero, ENNReal.ofReal_one, mul_one, edist_dist]
   rfl
 
-/-- **Metric Hopf–Rinow theorem** ([Lar26, Teorema 8.2.3, 2]): a complete, (weakly)
+/-- **Metric Hopf–Rinow theorem** ([BBI01, Theorem 2.5.23], [BH99, Prop. I.3.7(2)]; see also
+[Lar26, Teorema 8.2.3, 2]): a complete, (weakly)
 locally compact interior metric space is geodesic: any two points `x, y` are joined by a
 continuous curve of length `d(x, y)`. -/
 theorem IsInterior.exists_rectPath_length_eq {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -389,7 +404,8 @@ theorem IsInterior.exists_rectPath_length_eq {X : Type*} [MetricSpace X] [Comple
     ∃ p : RectPath x y, p.length = edist x y :=
   h.exists_rectPath_length_eq_of_isCompact x y (h.isCompact_closedBall x _)
 
-/-- A metric space whose closed balls are all compact is complete ([Lar26,
+/-- A metric space whose closed balls are all compact is complete (cf.
+[BBI01, Theorem 2.5.28], there for locally compact length spaces; [Lar26,
 Observación 8.2.4]): it is a proper space, and Mathlib's `complete_of_proper` applies. -/
 theorem completeSpace_of_isCompact_closedBall {X : Type*} [PseudoMetricSpace X]
     (h : ∀ (x : X) (r : ℝ), IsCompact (closedBall x r)) : CompleteSpace X :=

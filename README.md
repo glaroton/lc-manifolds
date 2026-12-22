@@ -1179,6 +1179,18 @@ distinction between the notions that coincide in finite dimension (flagged in ea
 
 The section "How this library was written" of lc-analysis applies here too. @glaroton
 directed the work, and the Lean proofs were written by the AI assistant Claude (Anthropic).
+* **[Bel06]** D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*, Chapman & Hall/CRC
+  Monogr. Surv. Pure Appl. Math. 137, Chapman & Hall/CRC, 2006.
+* **[BH99]** M. R. Bridson, A. Haefliger, *Metric Spaces of Non-Positive Curvature*, Grundlehren
+  Math. Wiss. 319, Springer, 1999.
+* **[Kli95]** W. P. A. Klingenberg, *Riemannian Geometry*, 2nd ed., De Gruyter Stud. Math. 1, Walter de
+  Gruyter, 1995.
+* **[Men14]** A. C. G. Mennucci, *Geodesics in asymmetric metric spaces*, Anal. Geom. Metr. Spaces 2
+  (2014), 115–153.
+* **[Nee02]** K.-H. Neeb, *A Cartan–Hadamard theorem for Banach–Finsler manifolds*, Geom. Dedicata 95
+  (2002), 115–156.
+* **[Upm85]** H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*, North-Holland Math.
+  Stud. 104, North-Holland, 1985.
 
 ## Build
 

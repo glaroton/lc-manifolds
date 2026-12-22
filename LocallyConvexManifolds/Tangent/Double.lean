@@ -10,14 +10,16 @@ public import LocallyConvexManifolds.VectorField.Basic
 /-!
 # The double tangent bundle
 
-The double tangent bundle `TTM` is the tangent bundle of `TM` ([Lar26, Cap. 5]; [Lan99, §IV.3]).
+The double tangent bundle `TTM` is the tangent bundle of `TM` ([Lan99, §IV.3]; see also
+[Lar26, Cap. 5]).
 A chart `i` of `M` gives a chart `ψᵢ` of `TM` and a chart `Ψᵢ` of `TTM`, in which points are
 written `((x, v), (u, w))`: `(x, v)` is the base point in `TM` and `(u, w)` the tangent vector at
 it.
 
 Since `d²τₓ(u, v)` is symmetric in `(u, v)` (Schwarz), the canonical flip
 `((x, v), (u, w)) ↦ ((x, u), (v, w))` commutes with the transition maps of `TTM`
-(`ddChart_transition_swap`), so it is a well defined map of `TTM`.
+(`ddChart_transition_swap`), so it is a well defined map of `TTM` (cf. [KM97, §29.10], in the
+convenient setting).
 
 ## Main definitions
 
@@ -38,6 +40,7 @@ Since `d²τₓ(u, v)` is symmetric in `(u, v)` (Schwarz), the canonical flip
 ## References
 
 * [S. Lang, *Fundamentals of Differential Geometry*][Lan99]
+* [A. Kriegl, P. W. Michor, *The Convenient Setting of Global Analysis*][KM97]
 * [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
 -/
 

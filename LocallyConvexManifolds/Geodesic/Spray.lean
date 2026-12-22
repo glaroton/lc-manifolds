@@ -19,7 +19,9 @@ which is the change of charts law of the double tangent bundle restricted to the
 is not assumed (it needs ODE theory, not available in locally convex spaces). We follow
 [Lan99, §IV.3 and §VIII.2] and [Lar26, Cap. 6].
 
-A spray is quadratic if `fᵢ(x, s v) = s² fᵢ(x, v)` (`Spray.IsQuadratic`).
+A spray is quadratic if `fᵢ(x, s v) = s² fᵢ(x, v)` (`Spray.IsQuadratic`). In [Lan99] a spray is
+quadratic by definition (condition SPR 1), and the general object is called a second-order vector
+field; here a spray is any second-order vector field.
 
 ## Main definitions
 

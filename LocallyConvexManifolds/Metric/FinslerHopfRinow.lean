@@ -17,13 +17,18 @@ Finsler metric `μ` whose seminorms are norms, and assume that `d_b` is finite (
 is connected by piecewise `C¹` paths). Then:
 
 * `d_b` is a distance (`FinslerMetric.metricSpace`), since `μ` is bounded below
-  ([Lar26, Teorema 9.1.5], [Lar26, Lema 9.1.8]);
-* `(M, d_b)` is locally compact, since it is homeomorphic to `M` ([Lar26, Corolario 9.1.9]);
-* `(M, d_b)` is an interior metric space ([Lar26, Proposición 9.1.2]).
+  (cf. [BH99, Chapter I.3, Proposition 3.18(1) and Remark 3.21], written for Riemannian metrics;
+  [Lar26, Teorema 9.1.5], [Lar26, Lema 9.1.8]);
+* `(M, d_b)` is locally compact, since it is homeomorphic to `M` ([Upm85, Proposition 12.22]; see
+  also [Lar26, Corolario 9.1.9]);
+* `(M, d_b)` is an interior metric space (cf. [BH99, Chapter I.3, Proposition 3.18(3) and
+  Remark 3.21]; [Lar26, Proposición 9.1.2]).
 
-So if `(M, d_b)` is complete, the metric Hopf–Rinow theorem ([Lar26, Teorema 8.2.3]) gives
-**shortest curves**: any two points are joined by a continuous curve whose length is their
-distance ([Lar26, Corolario 9.1.10]). These curves are continuous for `d_b`; whether they can be
+So if `(M, d_b)` is complete, the metric Hopf–Rinow theorem ([BH99, Chapter I.3,
+Proposition 3.7]; see also [Lar26, Teorema 8.2.3]) gives **shortest curves**: any two points are
+joined by a continuous curve whose length is their distance (cf. [BH99, Chapter I.3,
+Corollary 3.20 and Remark 3.21], stated for Riemannian manifolds; [Lar26, Corolario 9.1.10]). These
+curves are continuous for `d_b`; whether they can be
 taken piecewise `C¹` is a separate question ([Lar26, Observación 9.1.11]).
 
 **Non-reversible structures.** For a Finsler structure bounded below with a reversibility constant
@@ -38,8 +43,9 @@ bounded asymmetry, and compactness of the closed forward ball gives a curve of f
 ## Main results
 
 * `FinslerMetric.locallyCompactSpace`: `(M, d_b)` is locally compact.
-* `FinslerMetric.exists_rectPath_length_eq` ([Lar26, Corolario 9.1.10], Hopf–Rinow): if
-  `(M, d_b)` is complete, any two points are joined by a continuous curve of length `d_b(x, y)`.
+* `FinslerMetric.exists_rectPath_length_eq` (cf. [BH99, Chapter I.3, Corollary 3.20 and
+  Remark 3.21]; [Lar26, Corolario 9.1.10], Hopf–Rinow): if `(M, d_b)` is complete, any two
+  points are joined by a continuous curve of length `d_b(x, y)`.
 * `FinslerLengthStructure.t2Space_finslerSpace`: if `μ` is bounded below, `(M, d_b)` is
   Hausdorff.
 * `FinslerLengthStructure.exists_fwdPath_length_eq`: shortest forward curves for non-reversible
@@ -47,6 +53,8 @@ bounded asymmetry, and compactness of the closed forward ball gives a curve of f
 
 ## References
 
+* [M. R. Bridson, A. Haefliger, *Metric Spaces of Non-Positive Curvature*][BH99]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
 -/
 

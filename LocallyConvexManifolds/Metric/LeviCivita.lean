@@ -45,10 +45,10 @@ metric spray, p. 93), Definition 4.29 (metric derivative, p. 97).
   weak pseudo-Riemannian metrics of arbitrary index (`WeakPseudoRiemannianMetric.covDeriv_eq`).
 * `Connection.isMetric_iff_spray`: **the metric spray.** A symmetric connection is metric if and
   only if its spray `F(v) = Γ(v, v)` satisfies, in every chart,
-  `G(F(v), z) = −∂G(v)(v, z) + ½ ∂G(z)(v, v)` ([Lar26, Teorema 10.1.1, formulas (10.3)–(10.4)]). The
-  symbols are recovered from the spray by polarization (`koszul_of_spray`); the additivity of
-  `∂G(y)` in each argument, needed for this, is `SymmBilinField.localDeriv_add_left` and its
-  companions.
+  `G(F(v), z) = −∂G(v)(v, z) + ½ ∂G(z)(v, v)` ([Lan99, Ch. VII, §7, Proposition 7.2]; see also
+  [Lar26, Teorema 10.1.1, formulas (10.3)–(10.4)]). The symbols are recovered from the spray by
+  polarization (`koszul_of_spray`); the additivity of `∂G(y)` in each argument, needed for this,
+  is `SymmBilinField.localDeriv_add_left` and its companions.
 * `exists_symm_compatible_iff`: **the obstruction to existence**, pointwise. Symbols that are
   symmetric and compatible with `G` at a point exist if and only if, for all `u, a`, the
   functional `b ↦ koszul(u, a, b)` is represented by `G`: `koszul(u, a, ·) = G(c, ·)`.
@@ -138,7 +138,8 @@ theorem exists_symm_compatible_iff {B : E → E → ℝ} {D : E → E → E → 
 
 omit [AddCommGroup E] in
 /-- On the diagonal, the Koszul expression is the **metric spray**:
-`koszul(v, v, z) = −D(v)(v, z) + ½ D(z)(v, v)` ([Lar26, Teorema 10.1.1, formula (10.3)]). -/
+`koszul(v, v, z) = −D(v)(v, z) + ½ D(z)(v, v)` ([Lan99, Ch. VII, §7, Proposition 7.2]; see also
+[Lar26, Teorema 10.1.1, formula (10.3)]). -/
 theorem koszul_diag (D : E → E → E → ℝ) (v z : E) :
     koszul D v v z = -D v v z + D z v v / 2 := by
   simp only [koszul]
@@ -156,7 +157,8 @@ theorem compatible_of_koszul {B : E → E → ℝ} {D : E → E → E → ℝ} {
 /-- **Polarization: the spray determines the Koszul formula.** If `Γ` is symmetric and
 additive, `B` and `D` are additive in each argument and `D` is symmetric in its last two, and the
 spray `v ↦ Γ(v, v)` satisfies `B(Γ(v, v), z) = −D(v)(v, z) + ½ D(z)(v, v)`, then `Γ` satisfies
-the Koszul formula ([Lar26, formula (10.4)]). -/
+the Koszul formula ([Lan99, Ch. VIII, §4, Theorem 4.2, MS 1]; see also
+[Lar26, formula (10.4)]). -/
 theorem koszul_of_spray {B : E → E → ℝ} {D : E → E → E → ℝ} {Γ : E → E → E}
     (hBadd : ∀ c c' b, B (c + c') b = B c b + B c' b)
     (hΓ : ∀ u a, Γ u a = Γ a u)
@@ -384,9 +386,9 @@ theorem koszul_represented (hC : C.IsSymmetric) (hm : C.IsMetric g) (i : atlas E
     ∃ c, ∀ b, g.localForm i y c b = LocallyConvex.Manifolds.koszul (g.localDeriv i y) u a b :=
   ⟨C.Γ i y u a, koszul hC hm i hy u a⟩
 
-/-- **The metric spray** ([Lar26, Teorema 10.1.1, formula (10.3)]; [Lan99, Ch. VIII, Theorem 4.2,
-MS 1]). A symmetric connection is metric for `g` if and only if, in every
-chart, its spray `v ↦ Γ(y)(v, v)` satisfies
+/-- **The metric spray** ([Lan99, Ch. VII, §7, Proposition 7.2] and [Lan99, Ch. VIII, §4,
+Theorem 4.2, MS 1]; see also [Lar26, Teorema 10.1.1, formula (10.3)]). A symmetric connection is
+metric for `g` if and only if, in every chart, its spray `v ↦ Γ(y)(v, v)` satisfies
 `G(y)(Γ(y)(v, v), z) = −∂G(y)(v)(v, z) + ½ ∂G(y)(z)(v, v)`.
 In the notation of [Lar26], `G(y)(a, b) = ⟨a, g(y) b⟩` and
 `∂G(y)(z)(a, b) = ⟨a, g*_{y,z} b⟩`, and this is `⟨F_y(v), g(y) z⟩ = −⟨g*_{y,v} v, z⟩ +

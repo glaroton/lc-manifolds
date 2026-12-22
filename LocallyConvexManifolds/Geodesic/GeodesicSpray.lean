@@ -64,8 +64,9 @@ morphism, p. 107), and [Lar26, §6.1.2 (p. 160) and Ejercicio 6.III (p. 174)].
 * Infinite-dimensional subtleties. For each `p`, `D(exp_p)` is an open star-shaped neighbourhood
   of `0` in `T_pM`; but since `M` need not be locally compact, openness of `D(exp)` in `TM` does
   not give balls of a uniform radius in `T_pM` for `p` in a closed neighbourhood of a point
-  (uniformly normal neighbourhoods, [Lar26, §6.2.1], need a separate argument with the
-  norms of a chart). Both facts are in `LocallyConvexManifolds.Geodesic.Normal`: `exp_p` is a
+  (uniformly normal neighbourhoods, [Lan99, Ch. VIII, §5, Corollary 5.2] and [Lar26, §6.2.1],
+  need a separate argument with the norms of a chart). Both facts are in
+  `LocallyConvexManifolds.Geodesic.Normal`: `exp_p` is a
   local diffeomorphism at `0` ([Lan99, Theorem IV.4.1]), and uniformly normal neighbourhoods come
   from the inverse function theorem applied to `v ↦ (π v, exp v)`.
 * We do not claim the arguments are new; they follow Lang's construction of `exp` through the

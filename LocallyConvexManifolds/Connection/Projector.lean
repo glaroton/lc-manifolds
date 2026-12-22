@@ -41,7 +41,7 @@ Teorema 6.6.1].
   i.e. the covariant derivative is the projection of the ambient derivative.
 * `ProjectorField.connection_isGeodesic_iff` ([Lar26, Teorema 6.6.1]): a `C²` curve `α`
   in `X` is a geodesic iff its acceleration in `F` is normal, `E_α (α̈) = 0`.
-* `ProjectorField.dMB_localE_param`: the identity of the book, `E_{*p,v} w = (1 - E) d²ψ(a, b)`
+* `ProjectorField.dMB_localE_param`: the identity of [Lar26], `E_{*p,v} w = (1 - E) d²ψ(a, b)`
   for `v = dψ a`, `w = dψ b`; hence `E_{*p,v} w = E_{*p,w} v`
   (`ProjectorField.dMB_localE_param_symm`).
 
@@ -49,7 +49,7 @@ Teorema 6.6.1].
 
 **Subtleties.**
 
-* In the book `E` is a smooth map `X → 𝓑(F)`. For locally convex `F` there is no good topology
+* In [Lar26] `E` is a smooth map `X → 𝓑(F)`. For locally convex `F` there is no good topology
   on the space of operators, so `E` is a map `X × F → F`, linear in the second variable, and its
   smoothness is joint.
 * The symmetry of the symbols comes from the symmetry of second derivatives (Schwarz) of `ψ`.
@@ -60,6 +60,7 @@ Teorema 6.6.1].
 
 ## References
 
+* [S. Lang, *Fundamentals of Differential Geometry*][Lan99]
 * [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
 -/
 
@@ -510,7 +511,8 @@ theorem dMB_param_injective {y : S} (hy : (y : F) ∈ φ.target) :
   exact Subtype.ext h1.symm
 
 /-- **Derive in the ambient space and project**
-(remark after [Lar26, Teorema 6.6.1]): in a slice chart, the covariant derivative of
+(cf. [Lan99, Ch. XIV, §1, Proposition 1.2], for the orthogonal projection of a Riemannian metric;
+remark after [Lar26, Teorema 6.6.1]): in a slice chart, the covariant derivative of
 `B` along `A`, pushed to `F` by `dψ`, is the projection of the ambient derivative of the field
 `y ↦ dψ_y (B y)`. -/
 theorem dMB_param_localCovDeriv {A B : S → S} {U : Set S} (hU : IsOpen U)
@@ -556,7 +558,7 @@ theorem E_accel_eq {c : ℝ → S} {O : Set ℝ} (hO : IsOpen O) (hc : ContDiffM
 /-- The projector field read in the slice chart: `Ê(y, w) = E_{e⁻¹ y} w`. -/
 def localE (y : S) (w : F) : F := P.E ((sliceChart hφ p₀).symm y) w
 
-/-- **The identity of the book**: the derivative of `E` along `v = dψ a`, applied to
+/-- **The identity of [Lar26]**: the derivative of `E` along `v = dψ a`, applied to
 `w = dψ b`, is the normal part of the second derivative,
 `E_{*p,v} w = (1 - E) d²ψ_y(a, b)`. -/
 theorem dMB_localE_param {y : S} (hy : (y : F) ∈ φ.target) (a b : S) :
@@ -611,7 +613,7 @@ theorem dMB_localE_param {y : S} (hy : (y : F) ∈ φ.target) (a b : S) :
   rw [← dMB_slice (dMB (param φ)) y a b] at hcomp
   exact eq_sub_of_add_eq hcomp.symm
 
-/-- **The symmetry of the book**: `E_{*p,v} w = E_{*p,w} v` for tangent vectors `v = dψ a`,
+/-- **The symmetry of [Lar26]**: `E_{*p,v} w = E_{*p,w} v` for tangent vectors `v = dψ a`,
 `w = dψ b`. -/
 theorem dMB_localE_param_symm {y : S} (hy : (y : F) ∈ φ.target) (a b : S) :
     dMB (fun q : S × F ↦ P.localE hφ p₀ q.1 q.2) ((y, dMB (param φ) (y, b)), (a, 0)) =

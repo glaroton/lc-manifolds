@@ -11,8 +11,10 @@ public import LocallyConvexManifolds.Metric.FinslerGeodesics
 /-!
 # Complete Finsler manifolds are geodesically complete
 
-[Lar26, Cap. 9, §9.2 *Variedades de Finsler con spray*, Proposición 9.2.1 (p. 257)] states that,
-for a strong Finsler manifold `M` with spray, each of the following assertions implies the next:
+For a strong Finsler manifold `M` with spray ([Nee02, Definitions 1.3 and 1.4]), each of the
+following assertions implies the next ([Nee02, Lemma 1.8] for `1 ⇒ 3`, and
+[Lan99, Ch. VIII, §6, Proposition 6.5] for the four assertions in the Riemannian case; see also
+[Lar26, Cap. 9, §9.2 *Variedades de Finsler con spray*, Proposición 9.2.1 (p. 257)]):
 
 1. `(M, d_b)` is complete;
 2. every geodesic of `M` is defined on all of `ℝ`;
@@ -37,20 +39,21 @@ and the extension would be a geodesic with initial velocity `v` on an interval r
 `b`, against maximality. Boundedness below reduces to boundedness above through
 `J_{-v} = -J_v`. We do not claim this argument is new.
 
-## Hypotheses, compared with [Lar26]
+## Hypotheses, compared with [Nee02] and [Lar26]
 
 The hypotheses are those of `Connection.IsGeodesicOn.exists_extend_of_complete`, whose docstring
-compares them with the book in detail:
+compares them with these sources in detail:
 
 * `M` is Hausdorff and modeled on a **Banach** space; the connection plays the role of the spray.
 * `μ` is a Finsler length structure **bounded below** (the upper bound of a *strong* Finsler
   structure is not used), and `(M, d_b)` is complete for the **symmetrized** distance
   `max (d_b(x, y), d_b(y, x))`.
-* **Speed.** In the book the metric is invariant under the parallel transport of the spray, so
-  geodesics have constant speed. We only assume that **every geodesic on a bounded open interval
-  `(a, b)` has bounded speed `μ(α̇)` and bounded backward speed `μ(-α̇)`** there (hypothesis
-  `hL`). Under invariance both are constant along the geodesic, so `hL` holds; it is needed for
-  all geodesics, not only for maximal ones, but only on bounded intervals.
+* **Speed.** In [Nee02, Definition 1.4(a)] (see also [Lar26, §9.2]) the metric is invariant
+  under the parallel transport of the spray, so geodesics have constant speed. We only assume
+  that **every geodesic on a bounded open interval `(a, b)` has bounded speed `μ(α̇)` and bounded
+  backward speed `μ(-α̇)`** there (hypothesis `hL`). Under invariance both are constant along the
+  geodesic, so `hL` holds; it is needed for all geodesics, not only for maximal ones, but only on
+  bounded intervals.
 
 ## Infinite-dimensional subtleties
 
@@ -72,13 +75,17 @@ compares them with the book in detail:
   and 4, p. 263, adaptations of Palais). Even the existence of shortest curves fails: in the
   ellipsoid `M = A(S)` of a Hilbert space, image of the unit sphere by
   `A = diag(1, 1 + 2⁻¹, 1 + 2⁻², …)`, a complete Riemannian Hilbert manifold, `e₀` and `-e₀` are at
-  distance `π` but every curve joining them is strictly longer ([McA65], as presented
-  in [Lar26, Ejemplo 10.4.2, pp. 301–302]).
+  distance `π` but every curve joining them is strictly longer ([McA65], as presented in
+  [Lan99, Ch. VIII, §6, Remark after Corollary 6.7]; see also
+  [Kli95, Note 4 after Theorem 2.1.3] and [Lar26, Ejemplo 10.4.2, pp. 301–302]).
 
 ## References
 
 * [C. J. Atkin, *The Hopf–Rinow theorem is false in infinite dimensions*][Atk75]
 * [I. Ekeland, *The Hopf–Rinow theorem in infinite dimension*][Eke78]
+* [W. Klingenberg, *Riemannian Geometry*][Kli95]
+* [S. Lang, *Fundamentals of Differential Geometry*][Lan99]
+* [K.-H. Neeb, *A Cartan–Hadamard theorem for Banach–Finsler manifolds*][Nee02]
 * [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
 * [J. McAlpin, *Infinite dimensional manifolds and Morse theory*][McA65]
 -/
@@ -151,12 +158,12 @@ theorem not_bddAbove_maxInterval_of_complete (hb : μ.toFinslerSeminormField.IsB
   have := le_csSup hbdd hmem
   linarith
 
-/-- **Proposición 9.2.1 (`1 ⇒ 2`)** ([Lar26, §9.2, p. 257]). Let `M` be a Hausdorff manifold modeled
-on a Banach space, with a connection and a Finsler length structure `μ` bounded below, such that
-`(M, d_b)` is complete (for the symmetrized distance). Assume that every geodesic on a bounded open
-interval has bounded speed `μ(α̇)` and bounded backward speed `μ(-α̇)` there (as when geodesics have
-constant speed). Then **every maximal geodesic is defined on all of `ℝ`**: `J_v = ℝ` for every
-`v ∈ TM`. -/
+/-- **Proposición 9.2.1 (`1 ⇒ 2`)** ([Nee02, Lemma 1.8]; see also [Lar26, §9.2, p. 257]). Let `M`
+be a Hausdorff manifold modeled on a Banach space, with a connection and a Finsler length
+structure `μ` bounded below, such that `(M, d_b)` is complete (for the symmetrized distance).
+Assume that every geodesic on a bounded open interval has bounded speed `μ(α̇)` and bounded
+backward speed `μ(-α̇)` there (as when geodesics have constant speed). Then **every maximal
+geodesic is defined on all of `ℝ`**: `J_v = ℝ` for every `v ∈ TM`. -/
 theorem maxInterval_eq_univ_of_complete (hb : μ.toFinslerSeminormField.IsBoundedBelow)
     (hL : ∀ (α : ℝ → M) (a b : ℝ), C.IsGeodesicOn α (Ioo a b) → ∃ L, ∀ τ ∈ Ioo a b,
       μ.toFun (velocity E α τ) ≤ L ∧ μ.toFun (velocity E (fun σ ↦ α (-σ)) (-τ)) ≤ L)
