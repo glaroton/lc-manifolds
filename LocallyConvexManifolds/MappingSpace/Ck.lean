@@ -1698,7 +1698,10 @@ for finite `ℓ`): for `M` a compact manifold and `N` admitting
 a local addition, the charts `φ_f : O'_f → O_f ⊆ Γ_f`, `g ↦ θ⁻¹ ∘ (f, g)`, form an atlas of
 `C^ℓ(M, N)` with varying models `Γ_f` and smooth transition maps. The charts are partial
 homeomorphisms for the compact-open `C^ℓ` topology of `C^ℓ(M, N)`, so this topology underlies the
-manifold structure (Theorem 4.2.2(b)). -/
+manifold structure (Theorem 4.2.2(b)). The exponential law of Theorem 4.2.2(a) and the uniqueness
+of the structure are proved in `LocallyConvexManifolds.MappingSpace.ExponentialLaw`
+(`LocalAddition.contMDiffOn_mappingAtlasCk_iff`,
+`LocalAddition.equivalent_mappingAtlasCk_of_expLaw`). -/
 def mappingAtlasCk : VaryingAtlas (CkMap H E ℓ M N) where
   ι := CkMap H E ℓ M N
   model f := SecCk H E ℓ (CkMap.toC f)

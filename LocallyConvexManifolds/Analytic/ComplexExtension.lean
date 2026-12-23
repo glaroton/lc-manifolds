@@ -375,7 +375,7 @@ theorem IsComplexification.eventuallyEq_of_extension (hc : IsComplexification E 
 manifold `M` (`ι : M → M*`), with `ι(M)` closed in `M*` and `M*` paracompact Hausdorff. Every real
 analytic map `f : M → L` into a complex analytic manifold extends to a complex analytic map on an
 open neighborhood of `ι(M)`: there are `U ⊇ ι(M)` open and `g` complex analytic on `U` with
-`g ∘ ι = f`. -/
+`g ∘ ι = f`. We assume `M` nonempty, which [GN26] does not. -/
 theorem IsComplexification.exists_complexAnalytic_extension [ParacompactSpace Mc] [T2Space Mc]
     [Nonempty M] (hc : IsComplexification E M Mc ι) (hcl : IsClosed (range ι)) {f : M → L}
     (hf : RealAnalyticMOn (E := E) (F := F) f univ) :
