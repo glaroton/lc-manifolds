@@ -692,11 +692,21 @@ namespaces of their own.
   * the instances `LieRing (SmoothVectorField E M)` and `LieAlgebra ℝ (SmoothVectorField E M)`:
     the bracket is bilinear (`localBracket_add_right`, `localBracket_smul_right`), alternating,
     and satisfies the Jacobi identity; `SmoothVectorField.localRep_lie`: in every chart,
-    `⁅X, Y⁆` is the local bracket `dỸ · X̃ − dX̃ · Ỹ`. No topology is put on `V(M)` here.
+    `⁅X, Y⁆` is the local bracket `dỸ · X̃ − dX̃ · Ỹ`.
+* [`LocallyConvexManifolds/VectorField/Topology.lean`](LocallyConvexManifolds/VectorField/Topology.lean):
+  **the compact-open `C^∞` topology of `V(M)`**: the initial topology with respect to the local
+  representatives `X ↦ X_i ∈ C^ℓ(i.target, E)` in all charts and for all `ℓ`
+  [GN26, Definition 4.1.25 and Proposition 4.1.26], with the instances `IsTopologicalAddGroup`,
+  `ContinuousSMul ℝ`, `LocallyConvexSpace ℝ` and `T2Space`; `SmoothVectorField.repCLM`,
+  `SmoothVectorField.continuous_iff`, `SmoothVectorField.continuous_vec` (the evaluations are
+  continuous). The continuity of the bracket is not stated here: the composition in
+  `dỸ · X̃` is jointly continuous only under hypotheses on `M`.
 * [`LocallyConvexManifolds/MappingSpace/VectorField.lean`](LocallyConvexManifolds/MappingSpace/VectorField.lean):
   `SecSm.toVectorField`: the smooth sections of `TM` along the identity, the model space of
   `C^∞(M, M)` at `id` [GN26, 4.2.1], are the smooth vector fields, as a linear equivalence
-  `Γ_id ≃ₗ[ℝ] V(M)`.
+  `Γ_id ≃ₗ[ℝ] V(M)`; `SecSm.toVectorFieldCLE`: it is a homeomorphism, `Γ_id ≃L[ℝ] V(M)`, since
+  the local representatives in two charts `j`, `i` are pullbacks of those in the chart `i` along
+  the transition maps [GN26, Proposition 1.7.11].
 * [`LocallyConvexManifolds/Analytic/Basic.lean`](LocallyConvexManifolds/Analytic/Basic.lean): real
   and complex analytic manifolds [GN26, Defs. 3.1.3–3.1.4].
   * `realAnalyticGroupoid`, `complexAnalyticGroupoid`, with real analyticity in the sense of

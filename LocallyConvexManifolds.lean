@@ -126,3 +126,4 @@ public import LocallyConvexManifolds.VectorField.Basic
 public import LocallyConvexManifolds.VectorField.Derivation
 public import LocallyConvexManifolds.VectorField.Frobenius
 public import LocallyConvexManifolds.VectorField.LieAlgebra
+public import LocallyConvexManifolds.VectorField.Topology

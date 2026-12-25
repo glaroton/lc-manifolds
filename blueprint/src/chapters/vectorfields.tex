@@ -151,6 +151,44 @@ For maps $X, Y$ defined on an open subset of $E$, the \emph{local bracket} is
   the vector field in the chart $i$ composed with the transition map $i \circ j^{-1}$.
 \end{proof}
 
+\begin{definition}[The compact-open $C^\infty$ topology of $\mathcal{V}(M)$]
+  \label{def:man-vector-field-topology}
+  \lean{LocallyConvex.Manifolds.SmoothVectorField.repMap,
+    LocallyConvex.Manifolds.SmoothVectorField.repL,
+    LocallyConvex.Manifolds.SmoothVectorField.toPi,
+    LocallyConvex.Manifolds.SmoothVectorField.isEmbedding_toPi,
+    LocallyConvex.Manifolds.SmoothVectorField.repCLM,
+    LocallyConvex.Manifolds.SmoothVectorField.continuous_iff,
+    LocallyConvex.Manifolds.SmoothVectorField.continuous_vec}
+  \leanok
+  \uses{thm:man-vector-field-lie-algebra}
+  The space $\mathcal{V}(M)$ carries the initial topology with respect to the local
+  representatives $X \mapsto X_i \in C^\ell(V_i, E)$, for all charts $i$ of $M$ with target
+  $V_i$ and all $\ell$, each $C^\ell(V_i, E)$ with its compact-open $C^\ell$ topology
+  \cite[Definition~4.1.25, Proposition~4.1.26]{GN26}. With it $\mathcal{V}(M)$ is a Hausdorff
+  locally convex space, and the evaluations $X \mapsto X(x)$ are continuous.
+\end{definition}
+
+\begin{proposition}[$\Gamma_{\mathrm{id}} \cong \mathcal{V}(M)$ as locally convex spaces]
+  \label{prop:man-sections-identity-top}
+  \lean{LocallyConvex.Manifolds.SecSm.repMap_toVectorField,
+    LocallyConvex.Manifolds.SecSm.coordFun_toVectorField_symm,
+    LocallyConvex.Manifolds.SecSm.toVectorFieldCLE}
+  \leanok
+  \uses{prop:man-sections-identity, def:man-vector-field-topology}
+  The linear isomorphism $\Gamma_{\mathrm{id}} \to \mathcal{V}(M)$ of
+  Proposition~\ref{prop:man-sections-identity} is a homeomorphism.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The topology of $\Gamma_{\mathrm{id}}$ is initial with respect to the local representatives in
+  all pairs of charts $j$, $i$. Those in the pairs $i$, $i$ are the local representatives of the
+  vector field, and the one in $j$, $i$ is the pullback of the latter along the smooth map
+  $i \circ j^{-1}$, which is continuous in the compact-open $C^\ell$ topologies
+  \cite[Proposition~1.7.11]{GN26}.
+\end{proof}
+
 \begin{theorem}[Related fields]
   \label{thm:man-related}
   \lean{LocallyConvex.Manifolds.IsRelated, LocallyConvex.Manifolds.localRep_related, LocallyConvex.Manifolds.lieBracket_related}

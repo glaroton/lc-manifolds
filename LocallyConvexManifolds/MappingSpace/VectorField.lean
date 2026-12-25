@@ -6,7 +6,7 @@ Authors: glaroton
 module
 
 public import LocallyConvexManifolds.MappingSpace.Ck
-public import LocallyConvexManifolds.VectorField.LieAlgebra
+public import LocallyConvexManifolds.VectorField.Topology
 
 /-!
 # Smooth sections along the identity are smooth vector fields
@@ -21,6 +21,8 @@ charts, and the two smoothness conditions agree.
 * `SecSm.mem_vecSubmodule`, `SmoothVectorField.mem_sectionSubmoduleCk`: the fiber coordinates of
   the smooth sections along the identity are those of the smooth vector fields.
 * `SecSm.toVectorField`: the linear equivalence `Γ_id ≃ₗ[ℝ] V(M)`.
+* `SecSm.toVectorFieldCLE`: it is a homeomorphism, for the topology of `Γ_id` as a model space
+  and the compact-open `C^∞` topology of `V(M)`.
 
 ## Implementation notes
 
@@ -117,6 +119,76 @@ theorem vec_toVectorField (hf : ∀ x, f x = x) (u : SecSm E E f) (x : M) :
 @[simp]
 theorem toVectorField_symm_apply (hf : ∀ x, f x = x) (X : SmoothVectorField E M) (x : M) :
     (toVectorField hf).symm X x = X.vec x :=
+  rfl
+
+/-- The local representative of a section along the identity in the charts `i`, `i` restricts to
+the local representative of the vector field in the chart `i`. -/
+theorem repMap_toVectorField (hf : ∀ x, f x = x) (ℓ : ℕ) (i : atlas E M)
+    (h : chartTargetOpens i ≤ chartDomOpens f i i) (u : SecSm E E f) :
+    repMap ℓ i (toVectorField hf u) =
+      ContDiffMBMap.restrictCLM h (SecCk.coordFun (i, i) (toCkL ℓ u)) := by
+  ext y
+  by_cases hy : y ∈ chartTargetOpens i
+  · rw [repMap_apply _ _ _ hy, ContDiffMBMap.restrictCLM_apply _ _ hy,
+      SecCk.coordFun_apply _ _ (h hy)]
+    change _ = localCoord f i i u y
+    rw [localCoord_eq_localRep hf i i u (h hy), Function.comp_apply, i.1.right_inv hy]
+    rfl
+  · rw [ContDiffMBMap.apply_of_notMem _ hy, ContDiffMBMap.apply_of_notMem _ hy]
+
+/-- The local representative of a smooth vector field in the charts `j`, `i`, as a section along
+the identity, is the pullback of its local representative in the chart `i` along the transition
+map. -/
+theorem coordFun_toVectorField_symm (hf : ∀ x, f x = x) (ℓ : ℕ) (j i : atlas E M)
+    (hθ : ContDiffMBOn ℓ (i.1 ∘ j.1.symm) (chartDomOpens f j i))
+    (hm : MapsTo (i.1 ∘ j.1.symm) (chartDomOpens f j i) (chartTargetOpens i))
+    (X : SmoothVectorField E M) :
+    SecCk.coordFun (j, i) (toCkL ℓ ((toVectorField hf).symm X)) =
+      ContDiffMBMap.compRightOfContDiff hθ hm (repMap ℓ i X) := by
+  ext x
+  by_cases hx : x ∈ chartDomOpens f j i
+  · rw [SecCk.coordFun_apply _ _ hx, ContDiffMBMap.compRightOfContDiff_apply _ _ _ hx,
+      repMap_apply _ _ _ (hm hx)]
+    change localCoord f j i X.vec x = _
+    rw [localCoord_eq_localRep hf j i X.vec hx, fieldOf_vec]
+  · rw [ContDiffMBMap.apply_of_notMem _ hx, ContDiffMBMap.apply_of_notMem _ hx]
+
+/-- **`Γ_id ≅ V(M)` as locally convex spaces**: the identification of the smooth sections of `TM`
+along the identity with the smooth vector fields is a homeomorphism, for the topology of `Γ_id`
+(the local representatives in all pairs of charts, [GN26, 4.1.30]) and the compact-open `C^∞`
+topology of `V(M)`. -/
+noncomputable def toVectorFieldCLE (hf : ∀ x, f x = x) :
+    SecSm E E f ≃L[ℝ] SmoothVectorField E M where
+  toLinearEquiv := toVectorField hf
+  continuous_toFun := SmoothVectorField.continuous_iff.2 fun ℓ i ↦ by
+    have h : chartTargetOpens i ≤ chartDomOpens f i i := fun y hy ↦
+      mem_chartDomOpens.2 ⟨hy, by rw [hf]; exact i.1.map_target hy⟩
+    have hc : Continuous fun u : SecSm E E f ↦
+        ContDiffMBMap.restrictCLM h (SecCk.coordFun (i, i) (toCkL ℓ u)) :=
+      (ContDiffMBMap.restrictCLM h).continuous.comp
+        ((SecCk.coordCLM (i, i)).continuous.comp (toCkCLM ℓ).continuous)
+    exact hc.congr fun u ↦ (repMap_toVectorField hf ℓ i h u).symm
+  continuous_invFun := (Topology.IsEmbedding.continuous_iff
+    (SecSm.isEmbedding_toPi (H := E) (E := E) (f := f))).2 <|
+    continuous_pi fun ℓ ↦ SecCk.continuous_iff.2 fun a ↦ by
+      obtain ⟨j, i⟩ := a
+      have hsub : (chartDomOpens f j i : Set E) ⊆ j.1.target ∩ j.1.symm ⁻¹' i.1.source :=
+        fun x hx ↦ by
+          have h := mem_chartDomOpens.1 hx
+          rw [hf] at h
+          exact h
+      have hm : MapsTo (i.1 ∘ j.1.symm) (chartDomOpens f j i) (chartTargetOpens i) :=
+        fun x hx ↦ i.1.map_source (hsub hx).2
+      have hθ : ContDiffMBOn ℓ (i.1 ∘ j.1.symm) (chartDomOpens f j i) :=
+        (smoothMBOn_transition' j i ℓ).mono hsub
+      have hc : Continuous fun X : SmoothVectorField E M ↦
+          ContDiffMBMap.compRightOfContDiff hθ hm (repMap ℓ i X) :=
+        (ContDiffMBMap.compRightOfContDiffCLM hθ hm).continuous.comp (repCLM ℓ i).continuous
+      exact hc.congr fun X ↦ (coordFun_toVectorField_symm hf ℓ j i hθ hm X).symm
+
+@[simp]
+theorem coe_toVectorFieldCLE (hf : ∀ x, f x = x) :
+    ⇑(toVectorFieldCLE (E := E) hf) = toVectorField hf :=
   rfl
 
 end SecSm

@@ -341,3 +341,12 @@ open LocallyConvex.Manifolds LocallyConvex.Analysis
 #print axioms SmoothVectorField.mem_sectionSubmoduleCk
 #print axioms SmoothVectorField.mem_vecSubmodule_of_forall
 #print axioms SecSm.toVectorField
+#print axioms SecSm.toVectorFieldCLE
+-- The compact-open `C^∞` topology of `V(M)` (`VectorField/Topology.lean`)
+#print axioms SmoothVectorField.repL
+#print axioms SmoothVectorField.isEmbedding_toPi
+#print axioms SmoothVectorField.instLocallyConvexSpaceReal
+#print axioms SmoothVectorField.instT2Space
+#print axioms SmoothVectorField.repCLM
+#print axioms SmoothVectorField.continuous_iff
+#print axioms SmoothVectorField.continuous_vec
