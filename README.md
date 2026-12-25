@@ -682,6 +682,21 @@ namespaces of their own.
   * `eq_of_vfDeriv_clm_comp_chart`: a vector field is determined at `x` by its action on the
     local functions `λ ∘ c`, `λ` continuous linear (Hahn–Banach). Smooth bump functions need not
     exist, so global functions do not suffice in general.
+* [`LocallyConvexManifolds/VectorField/LieAlgebra.lean`](LocallyConvexManifolds/VectorField/LieAlgebra.lean):
+  **the Lie algebra `V(M)` of smooth vector fields** [GN26, Theorem 3.4.13].
+  * `SmoothVectorField.vecSubmodule`, `SmoothVectorField.ofVec`,
+    `SmoothVectorField.vecLinearEquiv`: a smooth vector field is given by its fiber coordinates
+    `u : M → E` in the preferred charts, and `V(M)` is a vector space with the pointwise
+    operations in these coordinates (in every chart, since the tangent coordinate changes are
+    linear: `SmoothVectorField.localRep_add`, `localRep_smul`);
+  * the instances `LieRing (SmoothVectorField E M)` and `LieAlgebra ℝ (SmoothVectorField E M)`:
+    the bracket is bilinear (`localBracket_add_right`, `localBracket_smul_right`), alternating,
+    and satisfies the Jacobi identity; `SmoothVectorField.localRep_lie`: in every chart,
+    `⁅X, Y⁆` is the local bracket `dỸ · X̃ − dX̃ · Ỹ`. No topology is put on `V(M)` here.
+* [`LocallyConvexManifolds/MappingSpace/VectorField.lean`](LocallyConvexManifolds/MappingSpace/VectorField.lean):
+  `SecSm.toVectorField`: the smooth sections of `TM` along the identity, the model space of
+  `C^∞(M, M)` at `id` [GN26, 4.2.1], are the smooth vector fields, as a linear equivalence
+  `Γ_id ≃ₗ[ℝ] V(M)`.
 * [`LocallyConvexManifolds/Analytic/Basic.lean`](LocallyConvexManifolds/Analytic/Basic.lean): real
   and complex analytic manifolds [GN26, Defs. 3.1.3–3.1.4].
   * `realAnalyticGroupoid`, `complexAnalyticGroupoid`, with real analyticity in the sense of

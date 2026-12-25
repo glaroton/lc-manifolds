@@ -103,6 +103,54 @@ For maps $X, Y$ defined on an open subset of $E$, the \emph{local bracket} is
   second derivatives of the transition maps cancel by the symmetry of second derivatives.
 \end{remark}
 
+\begin{theorem}[The Lie algebra of smooth vector fields]
+  \label{thm:man-vector-field-lie-algebra}
+  \lean{LocallyConvex.Manifolds.localBracket_add_right,
+    LocallyConvex.Manifolds.localBracket_smul_right,
+    LocallyConvex.Manifolds.SmoothVectorField.vecSubmodule,
+    LocallyConvex.Manifolds.SmoothVectorField.ofVec,
+    LocallyConvex.Manifolds.SmoothVectorField.vecLinearEquiv,
+    LocallyConvex.Manifolds.SmoothVectorField.localRep_add,
+    LocallyConvex.Manifolds.SmoothVectorField.localRep_smul,
+    LocallyConvex.Manifolds.SmoothVectorField.bracket_jacobi,
+    LocallyConvex.Manifolds.SmoothVectorField.instLieRing,
+    LocallyConvex.Manifolds.SmoothVectorField.instLieAlgebraReal,
+    LocallyConvex.Manifolds.SmoothVectorField.localRep_lie}
+  \leanok
+  \uses{thm:man-lie-bracket}
+  The smooth vector fields on $M$ form a real vector space $\mathcal{V}(M)$ with the pointwise
+  operations, and the Lie bracket makes $\mathcal{V}(M)$ a Lie algebra
+  \cite[Theorem~3.4.13]{GN26}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A smooth vector field is given by its fiber coordinates $u \colon M \to E$ in the preferred
+  charts; in a chart $j$ the local representative is obtained from $u$ by the tangent coordinate
+  changes, which are linear, so that sums and multiples of smooth fields are smooth and the
+  local representatives are additive and homogeneous. The local bracket is bilinear, and the
+  Jacobi identity is that of Theorem~\ref{thm:man-lie-bracket}.
+\end{proof}
+
+\begin{proposition}[Sections along the identity]
+  \label{prop:man-sections-identity}
+  \lean{LocallyConvex.Manifolds.localCoord_eq_localRep,
+    LocallyConvex.Manifolds.SmoothVectorField.mem_sectionSubmoduleCk,
+    LocallyConvex.Manifolds.SmoothVectorField.mem_vecSubmodule_of_forall,
+    LocallyConvex.Manifolds.SecSm.toVectorField}
+  \leanok
+  \uses{thm:man-vector-field-lie-algebra}
+  The space $\Gamma_{\mathrm{id}}$ of smooth sections of $TM$ along the identity, the model
+  space of $C^\infty(M, M)$ at $\mathrm{id}_M$ \cite[4.2.1]{GN26}, is linearly isomorphic to
+  $\mathcal{V}(M)$: both are given by fiber coordinates in the preferred charts.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The local representative of a section in the charts $j$, $i$ is the local representative of
+  the vector field in the chart $i$ composed with the transition map $i \circ j^{-1}$.
+\end{proof}
+
 \begin{theorem}[Related fields]
   \label{thm:man-related}
   \lean{LocallyConvex.Manifolds.IsRelated, LocallyConvex.Manifolds.localRep_related, LocallyConvex.Manifolds.lieBracket_related}

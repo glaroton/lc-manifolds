@@ -71,6 +71,7 @@ public import LocallyConvexManifolds.Manifold.VaryingAtlasProd
 public import LocallyConvexManifolds.Manifold.VaryingAtlasRestrict
 public import LocallyConvexManifolds.MappingSpace.Basic
 public import LocallyConvexManifolds.MappingSpace.Ck
+public import LocallyConvexManifolds.MappingSpace.VectorField
 public import LocallyConvexManifolds.MappingSpace.Composition
 public import LocallyConvexManifolds.MappingSpace.CompositionMap
 public import LocallyConvexManifolds.MappingSpace.Diffeomorphism.Normed
@@ -124,3 +125,4 @@ public import LocallyConvexManifolds.Tangent.Map
 public import LocallyConvexManifolds.VectorField.Basic
 public import LocallyConvexManifolds.VectorField.Derivation
 public import LocallyConvexManifolds.VectorField.Frobenius
+public import LocallyConvexManifolds.VectorField.LieAlgebra

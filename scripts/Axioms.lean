@@ -324,3 +324,20 @@ open LocallyConvex.Manifolds LocallyConvex.Analysis
 #print axioms VaryingAtlas.smooth_val
 #print axioms VaryingAtlas.ContMDiffOn.prodMk
 #print axioms VaryingAtlas.smooth_fst
+-- The Lie algebra of smooth vector fields (`VectorField/LieAlgebra.lean`)
+#print axioms localBracket_add_right
+#print axioms localBracket_smul_right
+#print axioms SmoothVectorField.vecSubmodule
+#print axioms SmoothVectorField.ofVec
+#print axioms SmoothVectorField.vecLinearEquiv
+#print axioms SmoothVectorField.localRep_add
+#print axioms SmoothVectorField.localRep_smul
+#print axioms SmoothVectorField.bracket_jacobi
+#print axioms SmoothVectorField.instLieRing
+#print axioms SmoothVectorField.instLieAlgebraReal
+#print axioms SmoothVectorField.localRep_lie
+-- Sections along the identity and vector fields (`MappingSpace/VectorField.lean`)
+#print axioms localCoord_eq_localRep
+#print axioms SmoothVectorField.mem_sectionSubmoduleCk
+#print axioms SmoothVectorField.mem_vecSubmodule_of_forall
+#print axioms SecSm.toVectorField
