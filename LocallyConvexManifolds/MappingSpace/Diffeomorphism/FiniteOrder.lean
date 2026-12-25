@@ -21,7 +21,8 @@ Let `K` be a compact manifold with a local addition and `Diff_{C^ℓ}(K)` the se
 * the composition `Diff_{C^{ℓ+k}}(K) × Diff_{C^ℓ}(K) → Diff_{C^ℓ}(K)` is `C^k`.
 
 There is a loss of derivatives: `Diff_{C^ℓ}(K)` is not a Lie group for finite `ℓ`, and only for
-`ℓ = ∞` the two maps are smooth on the same manifold.
+`ℓ = ∞` the two maps are smooth on the same manifold. For finite `ℓ ≥ 1` it is a topological
+group with smooth right translations ([GN26, Proposition 13.1.10(c), (d)]).
 
 ## Main definitions
 
@@ -37,6 +38,10 @@ There is a loss of derivatives: `Diff_{C^ℓ}(K)` is not a Lie group for finite 
   values in `Diff_{C^ℓ}(K)`.
 * `LocalAddition.contMDiffOn_compCk_diffeos`: **[GN26, Proposition 13.1.10(b)]**, the
   composition is `C^k`.
+* `LocalAddition.smooth_compRight_diffeos`: **[GN26, Proposition 13.1.10(c)]**, the right
+  translations of `Diff_{C^ℓ}(K)` are smooth.
+* `isTopologicalGroup_diffeosCk`: **[GN26, Proposition 13.1.10(d)]**, `Diff_{C^ℓ}(K)` is a
+  topological group.
 
 ## Implementation notes
 
@@ -187,6 +192,54 @@ theorem contMDiffOn_compCk_diffeos {ℓ k : ℕ} (hℓ : 1 ≤ ℓ) :
   ((A.mappingAtlasCk (H := H) (M := K) (ℓ := ℓ)).contMDiffOn_restrict_iff
     (CkMap.isOpen_setOf_isDiffeo hℓ)).2 (A.contMDiffOn_compCk hℓ)
 
+/-- **[GN26, Proposition 13.1.10(c)]**: for `γ ∈ Diff_{C^ℓ}(K)`, the right translation
+`ρ_γ : Diff_{C^ℓ}(K) → Diff_{C^ℓ}(K)`, `η ↦ η ∘ γ`, is smooth, for `ℓ ≥ 1`. -/
+theorem smooth_compRight_diffeos {ℓ : ℕ} (hℓ : 1 ≤ ℓ) (γ : diffeosCk H K ℓ) :
+    (A.diffeoAtlasCk hℓ).Smooth (A.diffeoAtlasCk hℓ)
+      (fun η : diffeosCk H K ℓ ↦
+        (⟨CkMap.comp η.1 γ.1 le_rfl, η.2.comp γ.2⟩ : diffeosCk H K ℓ)) := fun k ↦ by
+  have h : (A.diffeoAtlasCk hℓ).ContMDiffOn (A.mappingAtlasCk (H := H) (M := K) (ℓ := ℓ)) k
+      (fun η : diffeosCk H K ℓ ↦ CkMap.comp η.1 γ.1 le_rfl) univ :=
+    ((LocalAddition.smooth_compRight (AM := A) γ.1) k).comp isOpen_univ isOpen_univ
+      (VaryingAtlas.smooth_val (A.mappingAtlasCk (H := H) (M := K) (ℓ := ℓ))
+        (CkMap.isOpen_setOf_isDiffeo hℓ) k) (mapsTo_univ _ _)
+  exact ((A.mappingAtlasCk (H := H) (M := K) (ℓ := ℓ)).contMDiffOn_restrict_iff
+    (CkMap.isOpen_setOf_isDiffeo hℓ)).2 h
+
 end LocalAddition
+
+/-! ### `Diff_{C^ℓ}(K)` is a topological group -/
+
+omit [CompactSpace K] [T2Space K] in
+/-- `Diff_{C^ℓ}(K)` is a group under composition. -/
+instance {ℓ : ℕ} : Group (diffeosCk H K ℓ) where
+  mul γ η := ⟨CkMap.comp γ.1 η.1 le_rfl, γ.2.comp η.2⟩
+  one := ⟨⟨id, smoothMBMOn_id isOpen_univ ℓ⟩, CkMap.isDiffeo_id⟩
+  inv γ := ⟨CkMap.IsDiffeo.inv γ.2, CkMap.IsDiffeo.symm
+    (CkMap.IsDiffeo.inv_apply_apply γ.2) (CkMap.IsDiffeo.apply_inv_apply γ.2)⟩
+  mul_assoc _ _ _ := Subtype.ext (CkMap.ext fun _ ↦ rfl)
+  one_mul _ := Subtype.ext (CkMap.ext fun _ ↦ rfl)
+  mul_one _ := Subtype.ext (CkMap.ext fun _ ↦ rfl)
+  inv_mul_cancel γ := Subtype.ext (CkMap.ext fun x ↦ CkMap.IsDiffeo.inv_apply_apply γ.2 x)
+
+omit [CompactSpace K] [T2Space K] in
+@[simp]
+theorem diffeosCk_coe_mul {ℓ : ℕ} (γ η : diffeosCk H K ℓ) :
+    ((γ * η : diffeosCk H K ℓ) : CkMap H H ℓ K K) = CkMap.comp γ.1 η.1 le_rfl :=
+  rfl
+
+omit [CompactSpace K] [T2Space K] in
+@[simp]
+theorem diffeosCk_coe_inv {ℓ : ℕ} (γ : diffeosCk H K ℓ) :
+    ((γ⁻¹ : diffeosCk H K ℓ) : CkMap H H ℓ K K) = CkMap.IsDiffeo.inv γ.2 :=
+  rfl
+
+/-- **[GN26, Proposition 13.1.10(d)]**: `Diff_{C^ℓ}(K)` is a topological group for the
+compact-open `C^ℓ` topology, for `ℓ ≥ 1` and `K` compact with a local addition: composition and
+inversion are `C^0` by (a) and (b). -/
+theorem isTopologicalGroup_diffeosCk (A : LocalAddition H K) {ℓ : ℕ} (hℓ : 1 ≤ ℓ) :
+    IsTopologicalGroup (diffeosCk H K ℓ) where
+  continuous_mul := continuousOn_univ.1 (A.contMDiffOn_compCk_diffeos (k := 0) hℓ).1
+  continuous_inv := continuousOn_univ.1 (A.contMDiffOn_invCk_diffeos (k := 0) hℓ).1
 
 end LocallyConvex.Manifolds

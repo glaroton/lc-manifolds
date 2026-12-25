@@ -324,6 +324,11 @@ open LocallyConvex.Manifolds LocallyConvex.Analysis
 #print axioms LocalAddition.contMDiffOn_invCk_diffeos
 #print axioms LocalAddition.contMDiffOn_compCk
 #print axioms LocalAddition.contMDiffOn_compCk_diffeos
+#print axioms ContMDiffMB₂.comp_right
+#print axioms LocalAddition.smooth_compRight
+#print axioms LocalAddition.smooth_compRightSm
+#print axioms LocalAddition.smooth_compRight_diffeos
+#print axioms isTopologicalGroup_diffeosCk
 #print axioms ContMDiffMB₂.restrict
 #print axioms VaryingAtlas.contMDiffOn_restrict_iff
 #print axioms VaryingAtlas.smooth_val

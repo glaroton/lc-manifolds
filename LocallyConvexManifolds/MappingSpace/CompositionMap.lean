@@ -30,6 +30,9 @@ in particular `C^∞(L, M) × C^ℓ(K, L) → C^ℓ(K, M)` is smooth.
   `C^{ℓ+k}(L, M) × C^ℓ(K, L) → C^ℓ(K, M)` is `C^k`.
 * `LocalAddition.smooth_comp_smoothMap`: `C^∞(L, M) × C^ℓ(K, L) → C^ℓ(K, M)` is smooth;
   `LocalAddition.smooth_compSm`: `C^∞(L, M) × C^∞(K, L) → C^∞(K, M)` is smooth.
+* `ContMDiffMB₂.comp_right`: the chain rule in the second variable.
+* `LocalAddition.smooth_compRight`, `LocalAddition.smooth_compRightSm`:
+  **[GN26, Proposition 13.1.2(b)]**, the right compositions `η ↦ η ∘ γ` are smooth.
 
 ## Implementation notes
 
@@ -42,8 +45,10 @@ in particular `C^∞(L, M) × C^ℓ(K, L) → C^ℓ(K, M)` is smooth.
   for `C^{k,ℓ}` maps ([GN26, Proposition 1.7.28], `contDiffMBOn₂_comp_left`) concludes.
 * Glöckner–Neeb allow `K` with rough boundary; here `K` and `L` are compact manifolds of the
   library (without boundary).
-* Proposition 13.1.2(b) (smoothness of the right translations `η ↦ η ∘ γ`) is only sketched in
-  [GN26] and is not formalized here.
+* Proposition 13.1.2(b) (smoothness of the right compositions `η ↦ η ∘ γ`) is only sketched in
+  [GN26], in the charts of the manifolds of mappings. Here it follows from the exponential law:
+  `(η, x) ↦ η(γ(x))` is `C^{k,ℓ}` by the chain rule in the second variable
+  (`ContMDiffMB₂.comp_right`).
 
 ## References
 
@@ -192,6 +197,54 @@ theorem ContMDiffMB₂.comp_eval {k ℓ : ℕ} {ε₁ : P₁ × L → M} {ε₂ 
 
 end Generic
 
+section RightComp
+
+variable {P : Type*} [TopologicalSpace P] {B : VaryingAtlas.{u, _, _} P}
+
+omit [MBManifold EM M] in
+/-- **Chain rule in the second variable**: if `f : P × L → M` is `C^{k,ℓ}` and `γ : K → L` is
+`C^ℓ`, then `(p, x) ↦ f(p, γ(x))` is `C^{k,ℓ}`, for locally compact models of `K` and `L`. In
+charts this is `ContDiffMBOn₂.comp_prodMap` of lc-analysis. -/
+theorem ContMDiffMB₂.comp_right [LocallyCompactSpace HK] [LocallyCompactSpace HL] {k ℓ : ℕ}
+    {f : P × L → M} {γ : K → L} (hf : ContMDiffMB₂ HL EM B k ℓ f)
+    (hγ : ContMDiffMB HK HL ℓ γ) :
+    ContMDiffMB₂ HK EM B k ℓ (fun q : P × K ↦ f (q.1, γ q.2)) := by
+  intro p₀ x₀
+  obtain ⟨i, e', he', c, hc, U, V, hp, hy, hpU, hyV, hbox, hrep⟩ := hf p₀ (γ x₀)
+  set φ := B.chart i
+  set e := chartAt HK x₀
+  have he : e ∈ atlas HK K := chart_mem_atlas HK x₀
+  set D := chartDomain γ univ e e'
+  have hD : IsOpen D := isOpen_chartDomain isOpen_univ hγ.1 e e'
+  have hβ : ContDiffMBOn ℓ (e' ∘ γ ∘ e.symm) D := hγ.contDiffMBOn_chart isOpen_univ he he'
+  set β : HK → HL := e' ∘ γ ∘ e.symm
+  set V' := D ∩ β ⁻¹' V
+  have hV' : IsOpen V' := hβ.continuousOn.isOpen_inter_preimage hD hbox.isOpen_right
+  have hx₀ : x₀ ∈ e.source := mem_chart_source HK x₀
+  have hex : e x₀ ∈ V' := by
+    refine ⟨⟨e.map_source hx₀, mem_univ _, ?_⟩, ?_⟩
+    · change γ (e.symm (e x₀)) ∈ e'.source
+      rw [e.left_inv hx₀]
+      exact hy
+    · change e' (γ (e.symm (e x₀))) ∈ V
+      rw [e.left_inv hx₀]
+      exact hyV
+  have hback : ∀ b ∈ V', e'.symm (β b) = γ (e.symm b) := fun b hb ↦ e'.left_inv hb.1.2.2
+  have h := hrep.comp_prodMap hbox.isOpen_left hbox.isOpen_right hbox.isOpen_left hV'
+    ((ContinuousLinearMap.id ℝ (B.model i)).contDiffMBOn k U) (hβ.mono inter_subset_left)
+    (fun a ha ↦ ha) (fun b hb ↦ hb.2) isOpen_univ
+    (fun n ↦ (ContinuousLinearMap.id ℝ EM).contDiffMBOn n univ) (fun _ _ _ _ ↦ mem_univ _)
+  refine ⟨i, e, he, c, hc, U, V', hp, hx₀, hpU, hex,
+    ⟨hbox.isOpen_left, hV', hbox.subset_left, fun b hb ↦ hb.1.1, fun a ha b hb ↦ ?_⟩, ?_⟩
+  · change f (φ.symm a, γ (e.symm b)) ∈ c.source
+    rw [← hback b hb]
+    exact hbox.mapsTo a ha (β b) hb.2
+  · refine h.congr hbox.isOpen_left hV' fun q hq ↦ ?_
+    change c (f (φ.symm q.1, e'.symm (β q.2))) = c (f (φ.symm q.1, γ (e.symm q.2)))
+    rw [hback q.2 hq.2]
+
+end RightComp
+
 variable [CompactSpace K] [T2Space K] [CompactSpace L] [T2Space L]
   (AL : LocalAddition HL L) (AM : LocalAddition EM M)
 
@@ -230,6 +283,37 @@ theorem smooth_compSm :
       (AM.mappingAtlasSm (H := HK) (M := K)) (fun p ↦ SmoothMap.comp p.1 p.2) := fun k ↦
   AM.contMDiffOn_mappingAtlasSm_iff.2 fun ℓ ↦
     ContMDiffMB₂.comp_eval (AM.contMDiffMB₂_evalSm (ℓ + k) (ℓ + k)) (AL.contMDiffMB₂_evalSm k ℓ)
+
+/-- **[GN26, Proposition 13.1.2(b)]**: for `γ ∈ C^ℓ(K, L)`, the right composition
+`ρ_γ : C^ℓ(L, M) → C^ℓ(K, M)`, `η ↦ η ∘ γ`, is smooth. By the exponential law it suffices that
+`(η, x) ↦ η(γ(x))` is `C^{k,ℓ}` for all `k`, which is the chain rule in the second variable
+(`ContMDiffMB₂.comp_right`) for the evaluation map. -/
+theorem smooth_compRight {ℓ : ℕ} (γ : CkMap HK HL ℓ K L) :
+    (AM.mappingAtlasCk (H := HL) (M := L) (ℓ := ℓ)).Smooth
+      (AM.mappingAtlasCk (H := HK) (M := K) (ℓ := ℓ))
+      (fun η ↦ CkMap.comp η γ le_rfl) := fun k ↦ by
+  refine AM.contMDiffOn_mappingAtlasCk_iff.2 ?_
+  rcases isEmpty_or_nonempty K with hK | hK
+  · intro _ y
+    exact isEmptyElim y
+  have : Nonempty L := hK.map γ
+  have := locallyCompactSpace_of_compactSpace (H := HK) K
+  have := locallyCompactSpace_of_compactSpace (H := HL) L
+  exact (AM.contMDiffMB₂_eval (H := HL) (M := L) (ℓ := ℓ) k).comp_right γ.contMDiffMB
+
+/-- **[GN26, Proposition 13.1.2(b)]**, `ℓ = ∞`: for `γ ∈ C^∞(K, L)`, the right composition
+`C^∞(L, M) → C^∞(K, M)`, `η ↦ η ∘ γ`, is smooth. -/
+theorem smooth_compRightSm (γ : SmoothMap HK HL K L) :
+    (AM.mappingAtlasSm (H := HL) (M := L)).Smooth (AM.mappingAtlasSm (H := HK) (M := K))
+      (fun η ↦ SmoothMap.comp η γ) := fun k ↦ by
+  refine AM.contMDiffOn_mappingAtlasSm_iff.2 fun ℓ' ↦ ?_
+  rcases isEmpty_or_nonempty K with hK | hK
+  · intro _ y
+    exact isEmptyElim y
+  have : Nonempty L := hK.map γ
+  have := locallyCompactSpace_of_compactSpace (H := HK) K
+  have := locallyCompactSpace_of_compactSpace (H := HL) L
+  exact (AM.contMDiffMB₂_evalSm (H := HL) (M := L) k ℓ').comp_right (γ.2 ℓ')
 
 end LocalAddition
 

@@ -615,7 +615,16 @@ namespaces of their own.
     inversion `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`**;
   * `LocalAddition.contMDiffOn_compCk`, `LocalAddition.contMDiffOn_compCk_diffeos`: **the
     composition `Diff_{C^{ℓ+k}}(K) × Diff_{C^ℓ}(K) → Diff_{C^ℓ}(K)` is `C^k`**. There is a loss
-    of derivatives: `Diff_{C^ℓ}(K)` is not a Lie group for finite `ℓ`.
+    of derivatives: `Diff_{C^ℓ}(K)` is not a Lie group for finite `ℓ`.;
+  * `ContMDiffMB₂.comp_right`, `LocalAddition.smooth_compRight`,
+    `LocalAddition.smooth_compRightSm` (`MappingSpace/CompositionMap.lean`):
+    [GN26, Prop. 13.1.2(b)], the right compositions `C^ℓ(L, M) → C^ℓ(K, M)`, `η ↦ η ∘ γ`, are
+    smooth. Glöckner–Neeb only sketch the proof, in charts; here it follows from the exponential
+    law and the chain rule in the second variable for `C^{k,ℓ}` maps;
+  * `LocalAddition.smooth_compRight_diffeos`: [GN26, Prop. 13.1.10(c)], **the right
+    translations of `Diff_{C^ℓ}(K)` are smooth**;
+  * `isTopologicalGroup_diffeosCk`: [GN26, Prop. 13.1.10(d)], **`Diff_{C^ℓ}(K)` is a
+    topological group**, `ℓ ≥ 1`.
 * [`LocallyConvexManifolds/MappingSpace/Tangent.lean`](LocallyConvexManifolds/MappingSpace/Tangent.lean):
   tangent spaces of `C^ℓ(M, N)` [GN26, Thm. 4.2.2(d)].
   * `LocalAddition.tangentMapAt_eval`, `LocalAddition.tangentEquivSecCk` (and `…Sm`): for a
