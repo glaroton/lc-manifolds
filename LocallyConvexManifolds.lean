@@ -75,6 +75,7 @@ public import LocallyConvexManifolds.MappingSpace.VectorField
 public import LocallyConvexManifolds.MappingSpace.Composition
 public import LocallyConvexManifolds.MappingSpace.CompositionMap
 public import LocallyConvexManifolds.MappingSpace.Diffeomorphism.Normed
+public import LocallyConvexManifolds.MappingSpace.Diffeomorphism.FiniteOrder
 public import LocallyConvexManifolds.MappingSpace.Diffeomorphism.Inverse
 public import LocallyConvexManifolds.MappingSpace.Diffeomorphism.Open
 public import LocallyConvexManifolds.MappingSpace.ExponentialLaw

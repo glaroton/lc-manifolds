@@ -604,6 +604,18 @@ namespaces of their own.
   * `VaryingAtlas.ContMDiffOn.prodMk`, `VaryingAtlas.smooth_fst`, `VaryingAtlas.smooth_snd`,
     `VaryingAtlas.smoothOn_const` (`Manifold/VaryingAtlasProd.lean`): pairs, projections and
     constants for products of atlases with varying models.
+* [`LocallyConvexManifolds/MappingSpace/Diffeomorphism/FiniteOrder.lean`](LocallyConvexManifolds/MappingSpace/Diffeomorphism/FiniteOrder.lean):
+  inversion and composition of `C^ℓ`-diffeomorphisms, of finite order
+  [GN26, Prop. 13.1.10(a), (b)].
+  * `ContMDiffMB₂.inverse_of_le` (`Inverse.lean`): [GN26, Lemma 13.1.8] of finite order: if `f`
+    is `C^{n,n}`, the inverse family is `C^{k,ℓ}` for `k + ℓ ≤ n`;
+  * `diffeosCk H K ℓ`, `LocalAddition.diffeoAtlasCk`: `Diff_{C^ℓ}(K)` as an open submanifold of
+    `C^ℓ(K, K)`, `ℓ ≥ 1`;
+  * `LocalAddition.contMDiffOn_invCk`, `LocalAddition.contMDiffOn_invCk_diffeos`: **the
+    inversion `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`**;
+  * `LocalAddition.contMDiffOn_compCk`, `LocalAddition.contMDiffOn_compCk_diffeos`: **the
+    composition `Diff_{C^{ℓ+k}}(K) × Diff_{C^ℓ}(K) → Diff_{C^ℓ}(K)` is `C^k`**. There is a loss
+    of derivatives: `Diff_{C^ℓ}(K)` is not a Lie group for finite `ℓ`.
 * [`LocallyConvexManifolds/MappingSpace/Tangent.lean`](LocallyConvexManifolds/MappingSpace/Tangent.lean):
   tangent spaces of `C^ℓ(M, N)` [GN26, Thm. 4.2.2(d)].
   * `LocalAddition.tangentMapAt_eval`, `LocalAddition.tangentEquivSecCk` (and `…Sm`): for a

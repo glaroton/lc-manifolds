@@ -22,7 +22,8 @@ manifold of mappings). If `f` is `C^{n,n}` for all `n`, then the inverse family
   derivatives, in any charts.
 * `continuous_of_leftInverse_rightInverse`: the inverse family is continuous (closed graph,
   `K` compact).
-* `ContMDiffMB₂.inverse`: [GN26, Lemma 13.1.8] for compact `K`.
+* `ContMDiffMB₂.inverse_of_le`, `ContMDiffMB₂.inverse`: [GN26, Lemma 13.1.8] for compact `K`,
+  of finite order and smooth.
 
 ## Implementation notes
 
@@ -125,18 +126,19 @@ theorem isUnit_fderiv_normedRep_of_leftInverse {γ δ : K → K} (hγ : ContMDif
 variable [CompactSpace K] [T2Space K] {P : Type*} [TopologicalSpace P]
   {B : VaryingAtlas.{u, _, _} P}
 
-/-- **[GN26, Lemma 13.1.8]**, for a compact manifold `K`: let `f : P × K → K` be `C^{n,n}` for
-every `n`, with `C^1` partial maps `f_p = f(p, ·)`, and let `g : P × K → K` be the inverse family,
-`g(p, ·) = f_p⁻¹`, with `C^1` partial maps. Then `g` is `C^{k,ℓ}` for all `k, ℓ`. -/
-theorem ContMDiffMB₂.inverse {f g : P × K → K} (hf : ∀ n, ContMDiffMB₂ H H B n n f)
+/-- **[GN26, Lemma 13.1.8]**, finite order, for a compact manifold `K`: let `f : P × K → K` be
+`C^{n,n}`, with `C^1` partial maps `f_p = f(p, ·)`, and let `g : P × K → K` be the inverse family,
+`g(p, ·) = f_p⁻¹`, with `C^1` partial maps. Then `g` is `C^{k,ℓ}` for `k + ℓ ≤ n` (its local
+representatives are `C^n`). -/
+theorem ContMDiffMB₂.inverse_of_le {f g : P × K → K} {n : ℕ} (hf : ContMDiffMB₂ H H B n n f)
     (hf1 : ∀ p, ContMDiffMB H H 1 (fun x ↦ f (p, x)))
     (hg1 : ∀ p, ContMDiffMB H H 1 (fun y ↦ g (p, y)))
-    (hgf : ∀ p x, g (p, f (p, x)) = x) (hfg : ∀ p y, f (p, g (p, y)) = y) (k ℓ : ℕ) :
-    ContMDiffMB₂ H H B k ℓ g := by
+    (hgf : ∀ p x, g (p, f (p, x)) = x) (hfg : ∀ p y, f (p, g (p, y)) = y) {k ℓ : ℕ}
+    (hkℓ : k + ℓ ≤ n) : ContMDiffMB₂ H H B k ℓ g := by
   intro p₀ y₀
   have : Nonempty K := ⟨y₀⟩
   have := locallyCompactSpace_of_compactSpace (H := H) K
-  have hfc : Continuous f := (hf 0).continuous
+  have hfc : Continuous f := hf.continuous
   have hgc : Continuous g := continuous_of_leftInverse_rightInverse hfc hgf hfg
   set L := euclideanEquiv H
   set x₀ := g (p₀, y₀)
@@ -167,20 +169,20 @@ theorem ContMDiffMB₂.inverse {f g : P × K → K} (hf : ∀ n, ContMDiffMB₂ 
     ⟨hU, hV, fun a ha ↦ (hUV (mk_mem_prod ha hxV)).1.1, fun b hb ↦ (hUV (mk_mem_prod hpU hb)).1.2,
       fun a ha b hb ↦ (hUV (mk_mem_prod ha hb)).2⟩
   set R := localRep₂ f φ e c
-  have hR : ∀ n, ContDiffMBOn n R (U ×ˢ V) := fun n ↦
-    ((hf n).contDiffMBOn₂ i he hc hbox).contDiffMBOn_prod hU hV
+  have hR : ContDiffMBOn n R (U ×ˢ V) :=
+    (hf.contDiffMBOn₂ i he hc hbox).contDiffMBOn_prod hU hV
   -- the implicit equation `L (R (u, L⁻¹ z)) = L w`
   set Φ : (B.model i × H) × EuclideanModel H → EuclideanModel H :=
     fun s ↦ L (R (s.1.1, L.symm s.2)) - L s.1.2
   set Ũ : Set ((B.model i × H) × EuclideanModel H) :=
     (fun s ↦ s.1.1) ⁻¹' U ∩ (fun s ↦ L.symm s.2) ⁻¹' V
   have hŨ : IsOpen Ũ := (hU.preimage (by fun_prop)).inter (hV.preimage (by fun_prop))
-  have hΦ : SmoothMBOn Φ Ũ := fun n ↦ by
+  have hΦ : ContDiffMBOn n Φ Ũ := by
     set T : (B.model i × H) × EuclideanModel H →L[ℝ] B.model i × H :=
       ((ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.fst ℝ _ _)).prod
         ((L.symm : EuclideanModel H →L[ℝ] H).comp (ContinuousLinearMap.snd ℝ _ _))
     have h1 : ContDiffMBOn n (fun s ↦ R (s.1.1, L.symm s.2)) Ũ :=
-      ContDiffMBOn.comp (f := T) hŨ (hU.prod hV) (hR n) (T.contDiffMBOn n Ũ)
+      ContDiffMBOn.comp (f := T) hŨ (hU.prod hV) hR (T.contDiffMBOn n Ũ)
         fun s hs ↦ ⟨hs.1, hs.2⟩
     have h2 := ContDiffMBOn.comp hŨ isOpen_univ ((L : H →L[ℝ] EuclideanModel H).contDiffMBOn n univ)
       h1 (mapsTo_univ _ _)
@@ -227,12 +229,12 @@ theorem ContMDiffMB₂.inverse {f g : P × K → K} (hf : ∀ n, ContMDiffMB₂ 
     change IsUnit (fderiv ℝ (fun z ↦ Φ (q, z)) (ψ q))
     rw [heq, fderiv_sub_const]
     exact h
-  have hψ : SmoothMBOn ψ P' := smoothMBOn_of_implicit hŨ hΦ hP' hψc hmaps hzero hB
+  have hψ : ContDiffMBOn n ψ P' := contDiffMBOn_of_implicit hŨ hΦ hP' hψc hmaps hzero hB
   -- the local representative of `g` is `L⁻¹ ∘ ψ`
-  have hrep : ∀ n, ContDiffMBOn n (localRep₂ g φ c e) P' := fun n ↦
+  have hrep : ContDiffMBOn n (localRep₂ g φ c e) P' :=
     ContDiffMBOn.congr_of_isOpen hP' (fun q _ ↦ by simp [ψ, G, localRep₂])
       (ContDiffMBOn.comp hP' isOpen_univ
-        ((L.symm : EuclideanModel H →L[ℝ] H).contDiffMBOn n univ) (hψ n) (mapsTo_univ _ _))
+        ((L.symm : EuclideanModel H →L[ℝ] H).contDiffMBOn n univ) hψ (mapsTo_univ _ _))
   have hq₀ : (φ p₀, c y₀) ∈ P' := by
     have hG₀ : G (φ p₀, c y₀) = x₀ := by simp [G, φ.left_inv hp₀, c.left_inv hy₀, x₀]
     refine ⟨⟨⟨⟨φ.map_source hp₀, c.map_source hy₀⟩, ?_⟩, hpU⟩, ?_⟩
@@ -245,7 +247,17 @@ theorem ContMDiffMB₂.inverse {f g : P × K → K} (hf : ∀ n, ContMDiffMB₂ 
     ⟨hU₀, hW₀, fun a ha ↦ (hsub (mk_mem_prod ha h₂)).1.1.1.1,
       fun b hb ↦ (hsub (mk_mem_prod h₁ hb)).1.1.1.2,
       fun a ha b hb ↦ (hsub (mk_mem_prod ha hb)).1.1.2⟩, ?_⟩
-  exact ContDiffMBOn.contDiffMBOn₂ hU₀ hW₀ ((hrep (k + ℓ)).mono hsub)
+  exact ContDiffMBOn.contDiffMBOn₂ hU₀ hW₀ ((hrep.of_le hkℓ).mono hsub)
+
+/-- **[GN26, Lemma 13.1.8]**, for a compact manifold `K`: let `f : P × K → K` be `C^{n,n}` for
+every `n`, with `C^1` partial maps `f_p = f(p, ·)`, and let `g : P × K → K` be the inverse family,
+`g(p, ·) = f_p⁻¹`, with `C^1` partial maps. Then `g` is `C^{k,ℓ}` for all `k, ℓ`. -/
+theorem ContMDiffMB₂.inverse {f g : P × K → K} (hf : ∀ n, ContMDiffMB₂ H H B n n f)
+    (hf1 : ∀ p, ContMDiffMB H H 1 (fun x ↦ f (p, x)))
+    (hg1 : ∀ p, ContMDiffMB H H 1 (fun y ↦ g (p, y)))
+    (hgf : ∀ p x, g (p, f (p, x)) = x) (hfg : ∀ p y, f (p, g (p, y)) = y) (k ℓ : ℕ) :
+    ContMDiffMB₂ H H B k ℓ g :=
+  ContMDiffMB₂.inverse_of_le (hf (k + ℓ)) hf1 hg1 hgf hfg le_rfl
 
 end Lemma
 

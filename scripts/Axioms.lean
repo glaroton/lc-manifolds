@@ -319,6 +319,11 @@ open LocallyConvex.Manifolds LocallyConvex.Analysis
 #print axioms Distribution.isInvolutive_iff_flat
 -- Inverses of families of diffeomorphisms (`MappingSpace/Diffeomorphism/Inverse.lean`)
 #print axioms ContMDiffMB₂.inverse
+#print axioms ContMDiffMB₂.inverse_of_le
+#print axioms LocalAddition.contMDiffOn_invCk
+#print axioms LocalAddition.contMDiffOn_invCk_diffeos
+#print axioms LocalAddition.contMDiffOn_compCk
+#print axioms LocalAddition.contMDiffOn_compCk_diffeos
 #print axioms ContMDiffMB₂.restrict
 #print axioms VaryingAtlas.contMDiffOn_restrict_iff
 #print axioms VaryingAtlas.smooth_val
